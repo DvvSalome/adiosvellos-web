@@ -136,23 +136,19 @@ a:focus-visible, button:focus-visible { outline: 3px solid #9a5bb0; outline-offs
 .pr-sec { padding: 56px 0 8px; }
 .pr-title { font-family: 'Oswald',sans-serif; font-weight: 300; font-size: clamp(26px,5vw,40px); letter-spacing: .06em; margin: 8px 0 26px; }
 .pr-amp { font-family: 'Cormorant Garamond',serif; font-style: italic; font-weight: 500; color: #9a5bb0; }
-.pr-stage { position: relative; width: min(720px,92vw); height: clamp(220px,42vw,380px); margin: 0 auto; border-radius: 22px; overflow: hidden; cursor: ew-resize; box-shadow: 0 30px 70px rgba(46,22,56,.22); user-select: none; touch-action: pan-y; }
-.pr-skin { position: absolute; inset: 0; width: 100%; height: 100%; }
-.pr-skin--hairy { background: linear-gradient(160deg,#f3d9c9,#e9c3b3 60%,#dcae9c); }
-.pr-follicles { position: absolute; inset: 0; width: 100%; height: 100%; }
-.pr-fill { position: absolute; top: 0; left: 0; height: 100%; overflow: hidden; will-change: width; }
-.pr-fill-inner { position: absolute; top: 0; left: 0; height: 100%; width: min(720px,92vw); }
-.pr-skin--smooth { background: linear-gradient(160deg,#fbe7da,#f3d2c2 55%,#e7bdab); }
-.pr-sheen { position: absolute; inset: -20%; opacity: .55; background: radial-gradient(40% 30% at 50% 40%, rgba(255,253,254,.85), transparent 70%); animation: prSheen 7s ease-in-out infinite alternate; will-change: transform; }
-@keyframes prSheen { from { transform: translate3d(-8%,4%,0); } to { transform: translate3d(10%,-6%,0); } }
-.pr-wipe { position: absolute; top: 0; left: 0; height: 100%; width: 2px; margin-left: -1px; z-index: 3; background: linear-gradient(180deg, rgba(255,253,254,.4), #fffdfe, rgba(255,253,254,.4)); will-change: transform; }
-.pr-handle { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: ew-resize; background: #fffdfe; color: #703080; display: grid; place-items: center; box-shadow: 0 6px 20px rgba(46,22,56,.3); transition: transform .15s ease; }
-.pr-handle:hover { transform: translate(-50%,-50%) scale(1.08); }
-.pr-handle:focus-visible { outline: 3px solid #9a5bb0; outline-offset: 3px; }
-.pr-tag { position: absolute; bottom: 14px; z-index: 2; font-family: 'Oswald',sans-serif; font-size: 11px; letter-spacing: .14em; color: #fffdfe; padding: 5px 11px; border-radius: 999px; background: rgba(42,20,51,.55); backdrop-filter: blur(4px); }
-.pr-tag--l { left: 14px; } .pr-tag--r { right: 14px; }
+/* PielReveal: depilación por scroll — el láser baja y borra el vello a su paso */
+.pr2-stage { position: relative; width: min(720px,92vw); height: clamp(240px,44vw,400px); margin: 18px auto 0; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 70px rgba(46,22,56,.22); }
+.pr2-skin { position: absolute; inset: 0; background: linear-gradient(160deg,#f8e6db,#f1d2c3 60%,#e9c2af); }
+.pr2-glow { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(120% 80% at 68% 38%, rgba(255,255,255,.6), transparent 60%); }
+.pr2-hairy { position: absolute; inset: 0; --front: -8%; background: linear-gradient(160deg,#f3d9c9,#e9c3b3 60%,#dcae9c);
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--front), #000 calc(var(--front) + 9%));
+  mask-image: linear-gradient(to bottom, transparent var(--front), #000 calc(var(--front) + 9%)); }
+.pr2-hairy svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pr2-laser { position: absolute; left: -2%; right: -2%; top: -6%; height: 0; border-top: 2px solid rgba(246,225,240,.95); border-radius: 3px; pointer-events: none;
+  box-shadow: 0 0 18px 6px rgba(154,91,176,.6), 0 0 50px 16px rgba(203,170,217,.4); }
+.pr2-tag { position: absolute; bottom: 14px; font-family: 'Oswald',sans-serif; font-size: 11px; letter-spacing: .14em; color: #fffdfe; padding: 5px 12px; border-radius: 999px; background: rgba(42,20,51,.5); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.pr2-tag-vello { left: 14px; } .pr2-tag-suave { right: 14px; opacity: 0; }
 .pr-caption { margin: 20px 0 0; text-align: center; font-family: 'Cormorant Garamond',serif; font-style: italic; font-size: 18px; color: #8a7795; }
-@media (prefers-reduced-motion: reduce) { .pr-sheen { animation: none !important; } .pr-stage { cursor: default; } }
 
 /* haz de láser barriendo el hero */
 .laser-sweep { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }

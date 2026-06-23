@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState, useCallback } from "react";
+import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -304,54 +304,31 @@ const FOLLICLES = Array.from({ length: PR_COLS * PR_ROWS }, (_, i) => {
   };
 });
 
+// PielReveal: depilación por SCROLL. Empieza peluda; una línea láser baja y va
+// borrando el vello a su paso (máscara + sweep) hasta dejar piel suave. Sin arrastrar.
 export function PielReveal() {
   const ref = useRef<HTMLDivElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const wipeRef = useRef<HTMLDivElement>(null);
-  const fillRef = useRef<HTMLDivElement>(null);
-  const rectRef = useRef<DOMRect | null>(null);
-  const dragging = useRef(false);
-  const posRef = useRef(50);
-  const rafA = useRef(0);
-  const [ariaPos, setAriaPos] = useState(50);
-
-  const measure = useCallback(() => { rectRef.current = stageRef.current?.getBoundingClientRect() ?? null; }, []);
-
-  // transform-only: el divisor se mueve en PX (calc desde el ancho del stage), el fill recorta con width
-  const paint = useCallback((p: number) => {
-    const v = Math.max(4, Math.min(96, p));
-    posRef.current = v;
-    const w = rectRef.current?.width ?? stageRef.current?.offsetWidth ?? 0;
-    if (wipeRef.current) wipeRef.current.style.transform = `translateX(${(w * v) / 100}px)`;
-    if (fillRef.current) fillRef.current.style.width = `${v}%`;
-    if (!rafA.current) rafA.current = requestAnimationFrame(() => { rafA.current = 0; setAriaPos(Math.round(posRef.current)); });
-  }, []);
-
-  const fromClientX = useCallback((clientX: number) => {
-    const rect = rectRef.current;
-    if (!rect || rect.width === 0) return;
-    paint(((clientX - rect.left) / rect.width) * 100);
-  }, [paint]);
-
+  const hairyRef = useRef<HTMLDivElement>(null);
+  const laserRef = useRef<HTMLSpanElement>(null);
   useGSAP(() => {
-    measure();
-    paint(50);
-    const onResize = () => { measure(); paint(posRef.current); };
-    window.addEventListener("resize", onResize);
-    if (reduce()) { paint(50); return () => window.removeEventListener("resize", onResize); }
-    const obj = { v: 66 };
-    const tween = gsap.to(obj, {
-      v: 26, ease: "power2.out",
-      onUpdate: () => { if (!dragging.current) paint(obj.v); },
-      scrollTrigger: { trigger: ref.current, start: "top 78%", end: "top 30%", scrub: 0.6 },
-    });
-    return () => { window.removeEventListener("resize", onResize); tween.scrollTrigger?.kill(); tween.kill(); };
+    const hairy = hairyRef.current, laser = laserRef.current;
+    if (!hairy || !laser) return;
+    const setFront = (f: number) => { hairy.style.setProperty("--front", f + "%"); laser.style.top = f + 2 + "%"; };
+    if (reduce()) {
+      setFront(55); laser.style.opacity = "0";
+      gsap.set(".pr2-glow", { opacity: 0.6 });
+      gsap.set(".pr2-tag-suave", { opacity: 1 });
+      gsap.set(".pr2-tag-vello", { opacity: 0.25 });
+      return;
+    }
+    const obj = { f: -8 };
+    const tl = gsap.timeline({ scrollTrigger: { trigger: ref.current, start: "top 72%", end: "bottom 35%", scrub: 0.6 } });
+    tl.to(obj, { f: 112, ease: "none", duration: 10, onUpdate: () => setFront(obj.f) }, 0)
+      .to(laser, { opacity: 0, duration: 1, ease: "power1.in" }, 9)
+      .fromTo(".pr2-glow", { opacity: 0 }, { opacity: 1, duration: 6, ease: "power1.out" }, 4)
+      .fromTo(".pr2-tag-vello", { opacity: 1 }, { opacity: 0.25, duration: 2.5, ease: "none" }, 1.5)
+      .fromTo(".pr2-tag-suave", { opacity: 0 }, { opacity: 1, duration: 2.5, ease: "none" }, 6);
   }, { scope: ref });
-
-  const onDown = (clientX: number) => { dragging.current = true; measure(); fromClientX(clientX); };
-  const onMove = (clientX: number) => { if (dragging.current) fromClientX(clientX); };
-  const stop = () => { dragging.current = false; };
-  const nudge = (d: number) => paint(posRef.current + d);
 
   return (
     <section ref={ref} className="pr-sec" aria-labelledby="pr-title">
@@ -359,46 +336,28 @@ export function PielReveal() {
         <Eyebrow>EL RESULTADO</Eyebrow>
         <h2 id="pr-title" className="pr-title">Antes <span className="pr-amp">&amp;</span> después</h2>
       </div>
-      <div ref={stageRef} className="pr-stage"
-        onMouseDown={(e) => onDown(e.clientX)} onMouseMove={(e) => onMove(e.clientX)} onMouseUp={stop} onMouseLeave={stop}
-        onTouchStart={(e) => onDown(e.touches[0].clientX)} onTouchMove={(e) => onMove(e.touches[0].clientX)} onTouchEnd={stop}>
-        {/* BASE: piel suave (el resultado) */}
-        <div className="pr-skin pr-skin--smooth"><span className="pr-sheen" aria-hidden="true" /></div>
-        {/* FILL izquierda: piel con vello (el antes), recortada por el wrapper */}
-        <div ref={fillRef} className="pr-fill" style={{ width: "50%" }}>
-          <div className="pr-fill-inner">
-            <div className="pr-skin pr-skin--hairy">
-              <svg className="pr-follicles" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                {FOLLICLES.map((f, i) => {
-                  const a = (f.ang * Math.PI) / 180;
-                  const dx = Math.sin(a), dy = -Math.cos(a);   // dirección del pelo
-                  const px = Math.cos(a), py = Math.sin(a);    // perpendicular (ancho de raíz)
-                  const rlx = f.x - px * f.w, rly = f.y - py * f.w;
-                  const rrx = f.x + px * f.w, rry = f.y + py * f.w;
-                  const mx = f.x + dx * f.len * 0.5 + px * f.curve, my = f.y + dy * f.len * 0.5 + py * f.curve;
-                  const tx = f.x + dx * f.len + px * f.curve * 1.6, ty = f.y + dy * f.len + py * f.curve * 1.6;
-                  // pelo afilado y curvo: dos lados que convergen en la punta
-                  return <path key={i} d={`M${rlx} ${rly} Q${mx - px * f.w * 0.4} ${my} ${tx} ${ty} Q${mx + px * f.w * 0.4} ${my} ${rrx} ${rry} Z`} fill={`hsl(24 36% ${f.dark}%)`} opacity={f.op} />;
-                })}
-              </svg>
-            </div>
-          </div>
+      <div className="pr2-stage" aria-label="El láser elimina el vello sesión tras sesión" role="img">
+        <div className="pr2-skin" />
+        <div className="pr2-glow" />
+        <div ref={hairyRef} className="pr2-hairy">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            {FOLLICLES.map((f, i) => {
+              const a = (f.ang * Math.PI) / 180;
+              const dx = Math.sin(a), dy = -Math.cos(a);   // dirección del pelo
+              const px = Math.cos(a), py = Math.sin(a);    // perpendicular (ancho de raíz)
+              const rlx = f.x - px * f.w, rly = f.y - py * f.w;
+              const rrx = f.x + px * f.w, rry = f.y + py * f.w;
+              const mx = f.x + dx * f.len * 0.5 + px * f.curve, my = f.y + dy * f.len * 0.5 + py * f.curve;
+              const tx = f.x + dx * f.len + px * f.curve * 1.6, ty = f.y + dy * f.len + py * f.curve * 1.6;
+              return <path key={i} d={`M${rlx} ${rly} Q${mx - px * f.w * 0.4} ${my} ${tx} ${ty} Q${mx + px * f.w * 0.4} ${my} ${rrx} ${rry} Z`} fill={`hsl(24 36% ${f.dark}%)`} opacity={f.op} />;
+            })}
+          </svg>
         </div>
-        <div ref={wipeRef} className="pr-wipe">
-          <button className="pr-handle" role="slider" aria-label="Revelar piel suave" aria-valuemin={4} aria-valuemax={96} aria-valuenow={ariaPos} aria-valuetext={`${ariaPos}% piel tratada`}
-            onKeyDown={(e) => {
-              if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); nudge(4); }
-              if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); nudge(-4); }
-              if (e.key === "Home") { e.preventDefault(); paint(4); }
-              if (e.key === "End") { e.preventDefault(); paint(96); }
-            }}>
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-4 6 4 6M16 6l4 6-4 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          </button>
-        </div>
-        <span className="pr-tag pr-tag--l" aria-hidden="true">Con vello</span>
-        <span className="pr-tag pr-tag--r" aria-hidden="true">Piel suave</span>
+        <span ref={laserRef} className="pr2-laser" aria-hidden="true" />
+        <span className="pr2-tag pr2-tag-vello" aria-hidden="true">Con vello</span>
+        <span className="pr2-tag pr2-tag-suave" aria-hidden="true">Piel suave</span>
       </div>
-      <p className="pr-caption">Arrastrá para ver la diferencia · sesión tras sesión</p>
+      <p className="pr-caption">El láser elimina el vello · sesión tras sesión</p>
     </section>
   );
 }
