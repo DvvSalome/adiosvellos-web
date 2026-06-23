@@ -33,7 +33,7 @@ export function GeoBanner() {
 
   return (
     <div style={{ background: "linear-gradient(90deg,#2a1433,#5a2570)", color: "#e6d5ee", fontSize: 14, padding: "9px 16px", display: "flex", alignItems: "center", justifyContent: "center", gap: 14, flexWrap: "wrap", textAlign: "center" }}>
-      <span>📍 Te detectamos cerca de <b style={{ color: "#fff" }}>{CIUDAD[sede]}</b></span>
+      <span><span aria-hidden="true">📍</span> Te detectamos cerca de <b style={{ color: "#fff" }}>{CIUDAD[sede]}</b></span>
       <Link href={`/depilacion-laser/${sede}`} style={{ color: "#fff", fontFamily: "'Oswald',sans-serif", letterSpacing: ".08em", fontSize: 13, textDecoration: "underline", textUnderlineOffset: 3 }}>Ver sede →</Link>
       <label style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, color: "#cbaad9" }}>
         ¿Otra?

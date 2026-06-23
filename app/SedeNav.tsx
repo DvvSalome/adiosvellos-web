@@ -26,7 +26,7 @@ export function SedeNav() {
             aria-current={on ? "true" : undefined}
             style={{ fontSize: 14, fontFamily: "'Oswald',sans-serif", letterSpacing: ".04em", color: on ? "#703080" : "#5a4a66", fontWeight: on ? 600 : 400, display: "inline-flex", alignItems: "center", gap: 4, borderBottom: on ? "2px solid #9a5bb0" : "2px solid transparent", paddingBottom: 2 }}
           >
-            {on && <span style={{ fontSize: 11 }}>📍</span>}{s.ciudad}
+            {on && <span aria-hidden="true" style={{ fontSize: 11 }}>📍</span>}{s.ciudad}
           </Link>
         );
       })}

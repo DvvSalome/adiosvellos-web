@@ -6,7 +6,7 @@ import { SedeNav } from "./SedeNav";
 const BAND = "linear-gradient(118deg,#2a1433 0%,#5a2570 55%,#763088 100%)";
 
 // Sin WhatsApp todavía → caemos al Instagram (su canal real). Cuando carguen el número, va a wa.me.
-export const ctaHref = (msg = "Hola, quiero agendar mi depilación láser", phone?: string) => {
+export const ctaHref = (msg = "Hola, quiero agendar mi valoración gratis de depilación láser", phone?: string) => {
   const wa = phone || NEGOCIO.whatsapp;
   return wa ? `https://wa.me/${wa}?text=${encodeURIComponent(msg)}` : NEGOCIO.instagram;
 };
@@ -68,5 +68,5 @@ export function WhatsAppFloat() {
 }
 
 export function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <div style={{ fontFamily: "'Oswald',sans-serif", fontWeight: 400, fontSize: 12, letterSpacing: ".34em", color: "#9a5bb0" }}>{children}</div>;
+  return <div style={{ fontFamily: "'Oswald',sans-serif", fontWeight: 400, fontSize: 12, letterSpacing: ".34em", color: "#7d3f95" }}>{children}</div>;
 }

@@ -57,7 +57,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             así los crawlers de IA sin JS ven todo el contenido visible */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js-anim')" }} />
       </head>
-      <body><GeoBanner />{children}</body>
+      <body>
+        <a href="#contenido" className="skip-link">Saltar al contenido</a>
+        <GeoBanner />
+        <main id="contenido">{children}</main>
+      </body>
     </html>
   );
 }

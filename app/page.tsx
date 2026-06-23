@@ -49,11 +49,13 @@ export default function Home() {
               <a href="#zonas" className="btn btn-ghost">Ver zonas</a>
             </Magnetic>
           </div>
+          <p style={{ margin: "16px 0 0", fontSize: 14, color: "#e6d5ee", letterSpacing: ".02em" }}><span aria-hidden="true">✓</span> Primera valoración <b style={{ color: "#fff" }}>sin costo</b> · sin compromiso</p>
         </div>
       </section>
 
       {/* PROPUESTA */}
       <section style={{ maxWidth: 1120, margin: "0 auto", padding: "70px 24px 30px" }}>
+        <h2 style={{ fontFamily: "'Oswald',sans-serif", fontWeight: 300, fontSize: "clamp(24px,4.5vw,36px)", letterSpacing: ".06em", margin: "0 0 28px", color: "#2e1638", textAlign: "center" }}>Por qué la depilación láser de diodo</h2>
         <div className="grid-3">
           {[
             { t: "Tecnología diodo", d: "El estándar de oro en depilación láser: eficaz, con cabezal frío para tu comodidad." },
@@ -87,10 +89,10 @@ export default function Home() {
         <div className="grid-3">
           {ZONAS.map((z, i) => (
             <Reveal key={z.nombre} delay={(i % 3) * 80}>
-              <div className="reveal-card" style={{ background: "#fff", borderRadius: 14, padding: "22px", border: "1px solid #ece2f1", height: "100%" }}>
-                <div style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: "italic", fontSize: 22, color: "#9a5bb0" }}>{z.nombre}</div>
+              <a href={ctaHref(`Hola, quiero agendar depilación de ${z.nombre}`)} target="_blank" rel="noopener" className="reveal-card" style={{ background: "#fff", borderRadius: 14, padding: "22px", border: "1px solid #ece2f1", height: "100%", display: "block", textDecoration: "none", color: "#5a4a66" }}>
+                <div style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: "italic", fontSize: 22, color: "#834aa0" }}>{z.nombre}</div>
                 <p style={{ margin: "6px 0 0", fontSize: 14, lineHeight: 1.55 }}>{z.desc}</p>
-              </div>
+              </a>
             </Reveal>
           ))}
         </div>
@@ -110,7 +112,7 @@ export default function Home() {
           {[1, 2, 3, 4, 5, 6].map((n, i) => (
             <Reveal key={n} delay={(i % 3) * 70}>
               <a href={NEGOCIO.instagram} target="_blank" rel="noopener" className="reveal-card" style={{ display: "block", borderRadius: 14, overflow: "hidden", border: "1px solid #ece2f1", lineHeight: 0 }}>
-                <Image src={`/ig/ig-${n}.jpg`} alt={`Adiós Vellos en Instagram ${n}`} width={500} height={625} style={{ width: "100%", height: "auto" }} />
+                <Image src={`/ig/ig-${n}.jpg`} alt={`Adiós Vellos · depilación láser de diodo en Cúcuta e Ibagué — publicación ${n} de Instagram`} width={500} height={625} style={{ width: "100%", height: "auto" }} />
               </a>
             </Reveal>
           ))}
@@ -131,7 +133,7 @@ export default function Home() {
             <Reveal key={s.slug} delay={i * 90}>
               <Link href={`/depilacion-laser/${s.slug}`} className="reveal-card" style={{ background: "linear-gradient(160deg,#fffdfe,#f5eff8)", borderRadius: 16, padding: "28px 24px", border: "1px solid #e6dbec", display: "block", height: "100%" }}>
                 <h3 style={{ fontFamily: "'Oswald',sans-serif", fontWeight: 500, fontSize: 24, letterSpacing: ".04em", margin: 0, color: "#2e1638" }}>{s.ciudad}</h3>
-                <div style={{ color: "#8a7795", fontSize: 14, marginTop: 4 }}>{s.departamento}</div>
+                <div style={{ color: "#6e5a7a", fontSize: 14, marginTop: 4 }}>{s.departamento}</div>
                 <div style={{ color: "#703080", fontFamily: "'Oswald',sans-serif", fontSize: 13, letterSpacing: ".08em", marginTop: 16 }}>VER SEDE →</div>
               </Link>
             </Reveal>

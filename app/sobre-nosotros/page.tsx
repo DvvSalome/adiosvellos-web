@@ -78,7 +78,7 @@ export default function SobreNosotros() {
           <h2 className="h-sec" style={{ margin: "8px 0 8px", fontFamily: "'Oswald',sans-serif", fontWeight: 300, fontSize: "clamp(26px,5vw,40px)", letterSpacing: ".06em", color: "#2e1638" }}>
             Quién te atiende
           </h2>
-          <p style={{ fontSize: 15, color: "#8a7795", margin: "0 0 22px" }}>Profesionales formadas en depilación láser, que te explican cada paso y cuidan tu piel.</p>
+          <p style={{ fontSize: 15, color: "#6e5a7a", margin: "0 0 22px" }}>Profesionales formadas en depilación láser, que te explican cada paso y cuidan tu piel.</p>
         </Reveal>
         {equipoReal.length > 0 ? (
           <div className="grid-3">
@@ -88,7 +88,7 @@ export default function SobreNosotros() {
                   <div style={{ width: 72, height: 72, borderRadius: "50%", margin: "0 auto 14px", background: "linear-gradient(135deg,#9a5bb0,#763088)", display: "grid", placeItems: "center", color: "#fff", fontFamily: "'Cormorant Garamond',serif", fontStyle: "italic", fontSize: 30 }}>AV</div>
                   <div style={{ fontFamily: "'Oswald',sans-serif", fontWeight: 500, fontSize: 17, color: "#2e1638", letterSpacing: ".04em" }}>{m.nombre}</div>
                   <div style={{ color: "#703080", fontSize: 13, fontFamily: "'Oswald',sans-serif", letterSpacing: ".08em", margin: "4px 0" }}>{m.rol}</div>
-                  <div style={{ color: "#8a7795", fontSize: 13 }}>{m.cred}</div>
+                  <div style={{ color: "#6e5a7a", fontSize: 13 }}>{m.cred}</div>
                 </div>
               </Reveal>
             ))}
@@ -117,7 +117,7 @@ export default function SobreNosotros() {
           {IG.map((n, i) => (
             <Reveal key={n} delay={(i % 3) * 70}>
               <a href={NEGOCIO.instagram} target="_blank" rel="noopener" className="reveal-card" style={{ display: "block", borderRadius: 14, overflow: "hidden", border: "1px solid #ece2f1", lineHeight: 0 }}>
-                <Image src={`/ig/ig-${n}.jpg`} alt={`Adiós Vellos en Instagram ${n}`} width={500} height={625} style={{ width: "100%", height: "auto" }} />
+                <Image src={`/ig/ig-${n}.jpg`} alt={`Adiós Vellos · depilación láser de diodo — publicación ${n} de Instagram`} width={500} height={625} style={{ width: "100%", height: "auto" }} />
               </a>
             </Reveal>
           ))}

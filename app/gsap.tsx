@@ -13,6 +13,7 @@ const reduce = () => typeof window !== "undefined" && window.matchMedia("(prefer
 export function ScrollProgress() {
   const ref = useRef<HTMLDivElement>(null);
   useGSAP(() => {
+    if (reduce()) return;
     gsap.to(ref.current, {
       scaleX: 1, ease: "none", transformOrigin: "left center",
       scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 0.3 },
@@ -154,7 +155,7 @@ export function Stats() {
           <div style={{ fontFamily: "'Oswald',sans-serif", fontWeight: 300, fontSize: "clamp(40px,7vw,64px)", color: "#703080", lineHeight: 1 }}>
             <span className="counter" data-target={s.target}>0</span>{s.suffix}
           </div>
-          <div style={{ color: "#8a7795", fontSize: 14, marginTop: 8 }}>{s.label}</div>
+          <div style={{ color: "#6e5a7a", fontSize: 14, marginTop: 8 }}>{s.label}</div>
         </div>
       ))}
     </div>

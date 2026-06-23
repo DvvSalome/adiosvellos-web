@@ -77,7 +77,7 @@ export default async function SedePage({ params }: { params: Promise<{ ciudad: s
             Depilación láser de diodo en {s.ciudad}: tecnología de punta, atención personalizada y resultados que duran. Dile adiós a los vellos.
           </p>
           <div style={{ marginTop: 30 }}>
-            <a href={ctaHref(`Hola, quiero agendar mi depilación láser en ${s.ciudad}`, s.whatsapp)} target="_blank" rel="noopener" className="btn btn-primary" style={{ background: "#fff", color: "#703080" }}>{s.whatsapp ? "Agendar por WhatsApp" : ctaLabel}</a>
+            <a href={ctaHref(`Hola, quiero agendar mi valoración gratis de depilación láser en ${s.ciudad}`, s.whatsapp)} target="_blank" rel="noopener" className="btn btn-primary" style={{ background: "#fff", color: "#703080" }}>{s.whatsapp ? "Agendar valoración gratis" : ctaLabel}</a>
           </div>
         </div>
       </section>
@@ -95,27 +95,27 @@ export default async function SedePage({ params }: { params: Promise<{ ciudad: s
         <div style={{ marginTop: 18, padding: "16px 20px", background: "#f5eff8", border: "1px solid #e6dbec", borderRadius: 10, fontSize: 14, color: "#6a5c74", lineHeight: 1.7 }}>
           {s.direccion ? (
             <>
-              📍 <b>{s.direccion}</b> — {s.ciudad}, {s.departamento}.<br />
-              {s.telefono ? <>☎ WhatsApp <b>{s.telefono}</b> · </> : null}🕗 {NEGOCIO.horario}.
+              <span aria-hidden="true">📍</span> <b>{s.direccion}</b> — {s.ciudad}, {s.departamento}.<br />
+              {s.telefono ? <><span aria-hidden="true">☎</span> WhatsApp <b>{s.telefono}</b> · </> : null}<span aria-hidden="true">🕗</span> {NEGOCIO.horario}.
               {mapHref ? <> · <a href={mapHref} target="_blank" rel="noopener" style={{ color: "#703080", fontWeight: 500 }}>Cómo llegar →</a></> : null}
             </>
           ) : (
-            <>📍 Próximamente en <b>{s.ciudad}, {s.departamento}</b>. Escribinos por Instagram para agendar tu cita. 🕗 {NEGOCIO.horario}.</>
+            <><span aria-hidden="true">📍</span> Próximamente en <b>{s.ciudad}, {s.departamento}</b>. Escribinos por Instagram para agendar tu cita. <span aria-hidden="true">🕗</span> {NEGOCIO.horario}.</>
           )}
         </div>
 
         <h3 style={{ fontFamily: "'Oswald',sans-serif", fontWeight: 500, fontSize: 20, letterSpacing: ".06em", margin: "40px 0 16px" }}>Zonas que tratamos en {s.ciudad}</h3>
         <div className="grid-3">
           {ZONAS.map((z) => (
-            <div key={z.nombre} className="reveal-card" style={{ background: "#fff", borderRadius: 12, padding: "20px", border: "1px solid #ece2f1" }}>
-              <div style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: "italic", fontSize: 20, color: "#9a5bb0" }}>{z.nombre}</div>
+            <a key={z.nombre} href={ctaHref(`Hola, quiero agendar depilación de ${z.nombre} en ${s.ciudad}`, s.whatsapp)} target="_blank" rel="noopener" className="reveal-card" style={{ background: "#fff", borderRadius: 12, padding: "20px", border: "1px solid #ece2f1", display: "block", textDecoration: "none", color: "#5a4a66" }}>
+              <div style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: "italic", fontSize: 20, color: "#834aa0" }}>{z.nombre}</div>
               <p style={{ margin: "6px 0 0", fontSize: 14, lineHeight: 1.5 }}>{z.desc}</p>
-            </div>
+            </a>
           ))}
         </div>
 
         <div style={{ marginTop: 40, fontSize: 15 }}>
-          <span style={{ color: "#8a7795" }}>Otras sedes: </span>
+          <span style={{ color: "#6e5a7a" }}>Otras sedes: </span>
           {SEDES.filter((o) => o.slug !== s.slug).map((o, i) => (
             <span key={o.slug}>
               {i > 0 && " · "}
