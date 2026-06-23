@@ -24,10 +24,10 @@ export default function Home() {
           <div className="hero-bg" />
         </Parallax>
         <Parallax speed={0.4} style={{ position: "absolute", inset: 0, zIndex: 0 }}>
-          <span style={{ ...orb("#e6c9f055"), right: -120, top: -140, width: 520, height: 520 }} />
+          <span className="float-a" style={{ ...orb("#e6c9f055"), right: -120, top: -140, width: 520, height: 520 }} />
         </Parallax>
         <Parallax speed={0.65} style={{ position: "absolute", inset: 0, zIndex: 0 }}>
-          <span style={{ ...orb("#cbaad94d"), left: -100, bottom: -180, width: 380, height: 380 }} />
+          <span className="float-b" style={{ ...orb("#cbaad94d"), left: -100, bottom: -180, width: 380, height: 380 }} />
         </Parallax>
         <div className="hero-veil" />
         <div style={{ maxWidth: 1120, margin: "0 auto", padding: "112px 24px 118px", position: "relative", zIndex: 1 }}>
@@ -45,9 +45,18 @@ export default function Home() {
         </div>
       </section>
 
+      {/* MARQUEE de marca */}
+      <div className="marquee" style={{ background: "#2a1433", borderTop: "1px solid #5a2570", borderBottom: "1px solid #5a2570", padding: "13px 0" }}>
+        <div className="marquee-track" style={{ fontFamily: "'Oswald',sans-serif", letterSpacing: ".24em", fontSize: 13, color: "#cbaad9" }}>
+          {[0, 1].map((i) => (
+            <span key={i} style={{ paddingRight: 0 }}>{"DILE ADIÓS A LOS VELLOS · DEPILACIÓN LÁSER DIODO · CÚCUTA · IBAGUÉ · BARRANQUILLA · ".repeat(4)}</span>
+          ))}
+        </div>
+      </div>
+
       {/* PROPUESTA */}
       <section style={{ maxWidth: 1120, margin: "0 auto", padding: "70px 24px 30px" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 22 }}>
+        <div className="grid-3">
           {[
             { t: "Tecnología diodo", d: "El estándar de oro en depilación láser: eficaz, con cabezal frío para tu comodidad." },
             { t: "Para todo tipo de piel", d: "Parámetros ajustados a tu fototipo en una valoración previa personalizada." },
@@ -67,9 +76,9 @@ export default function Home() {
       <section id="zonas" style={{ maxWidth: 1120, margin: "0 auto", padding: "50px 24px" }}>
         <Reveal>
           <Eyebrow>ZONAS</Eyebrow>
-          <h2 style={{ fontFamily: "'Oswald',sans-serif", fontWeight: 300, fontSize: 40, letterSpacing: ".06em", margin: "8px 0 28px" }}>Tratamientos por zona</h2>
+          <h2 style={{ fontFamily: "'Oswald',sans-serif", fontWeight: 300, fontSize: "clamp(26px,5vw,40px)", letterSpacing: ".06em", margin: "8px 0 28px" }}>Tratamientos por zona</h2>
         </Reveal>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 18 }}>
+        <div className="grid-3">
           {ZONAS.map((z, i) => (
             <Reveal key={z.nombre} delay={(i % 3) * 80}>
               <div className="reveal-card" style={{ background: "#fff", borderRadius: 14, padding: "22px", border: "1px solid #ece2f1", height: "100%" }}>
@@ -101,9 +110,9 @@ export default function Home() {
       <section style={{ maxWidth: 1120, margin: "0 auto", padding: "50px 24px" }}>
         <Reveal>
           <Eyebrow>NUESTRAS SEDES</Eyebrow>
-          <h2 style={{ fontFamily: "'Oswald',sans-serif", fontWeight: 300, fontSize: 40, letterSpacing: ".06em", margin: "8px 0 28px" }}>Estamos cerca tuyo</h2>
+          <h2 style={{ fontFamily: "'Oswald',sans-serif", fontWeight: 300, fontSize: "clamp(26px,5vw,40px)", letterSpacing: ".06em", margin: "8px 0 28px" }}>Estamos cerca tuyo</h2>
         </Reveal>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 18 }}>
+        <div className="grid-3">
           {SEDES.map((s, i) => (
             <Reveal key={s.slug} delay={i * 90}>
               <Link href={`/depilacion-laser/${s.slug}`} className="reveal-card" style={{ background: "linear-gradient(160deg,#fffdfe,#f5eff8)", borderRadius: 16, padding: "28px 24px", border: "1px solid #e6dbec", display: "block", height: "100%" }}>
@@ -120,7 +129,7 @@ export default function Home() {
       <section style={{ maxWidth: 820, margin: "0 auto", padding: "50px 24px" }}>
         <Reveal>
           <Eyebrow>PREGUNTAS FRECUENTES</Eyebrow>
-          <h2 style={{ fontFamily: "'Oswald',sans-serif", fontWeight: 300, fontSize: 40, letterSpacing: ".06em", margin: "8px 0 24px" }}>Lo que más nos preguntan</h2>
+          <h2 style={{ fontFamily: "'Oswald',sans-serif", fontWeight: 300, fontSize: "clamp(26px,5vw,40px)", letterSpacing: ".06em", margin: "8px 0 24px" }}>Lo que más nos preguntan</h2>
         </Reveal>
         <div style={{ display: "grid", gap: 12 }}>
           {FAQ.map((f, i) => (

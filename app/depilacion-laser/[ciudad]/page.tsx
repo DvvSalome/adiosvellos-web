@@ -88,7 +88,7 @@ export default async function SedePage({ params }: { params: Promise<{ ciudad: s
         </div>
 
         <h3 style={{ fontFamily: "'Oswald',sans-serif", fontWeight: 500, fontSize: 20, letterSpacing: ".06em", margin: "40px 0 16px" }}>Zonas que tratamos en {s.ciudad}</h3>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 16 }}>
+        <div className="grid-3">
           {ZONAS.map((z) => (
             <div key={z.nombre} className="reveal-card" style={{ background: "#fff", borderRadius: 12, padding: "20px", border: "1px solid #ece2f1" }}>
               <div style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: "italic", fontSize: 20, color: "#9a5bb0" }}>{z.nombre}</div>

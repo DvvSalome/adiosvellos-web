@@ -31,7 +31,7 @@ export function Header() {
 export function Footer() {
   return (
     <footer style={{ background: BAND, color: "#e6d5ee", marginTop: 80 }}>
-      <div style={{ maxWidth: 1120, margin: "0 auto", padding: "48px 24px 30px", display: "grid", gridTemplateColumns: "1.4fr 1fr 1fr", gap: 32 }}>
+      <div className="footer-grid" style={{ maxWidth: 1120, margin: "0 auto", padding: "48px 24px 30px" }}>
         <div>
           <Image src="/assets/logo-wht.png" alt="Adiós Vellos" width={120} height={60} style={{ height: 56, width: "auto" }} />
           <p style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: "italic", fontSize: 18, color: "#cbaad9", margin: "12px 0 0" }}>{NEGOCIO.tagline}</p>
