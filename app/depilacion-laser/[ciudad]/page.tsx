@@ -77,7 +77,7 @@ export default async function SedePage({ params }: { params: Promise<{ ciudad: s
             Depilación láser de diodo en {s.ciudad}: tecnología de punta, atención personalizada y resultados que duran. Dile adiós a los vellos.
           </p>
           <div style={{ marginTop: 30 }}>
-            <a href={ctaHref(`Hola, quiero agendar mi valoración gratis de depilación láser en ${s.ciudad}`, s.whatsapp)} target="_blank" rel="noopener" className="btn btn-primary" style={{ background: "#fff", color: "#703080" }}>{s.whatsapp ? "Agendar valoración gratis" : ctaLabel}</a>
+            <a href={ctaHref(`Hola, quiero agendar mi depilación láser en ${s.ciudad}`, s.whatsapp)} target="_blank" rel="noopener" className="btn btn-primary" style={{ background: "#fff", color: "#703080" }}>{s.whatsapp ? "Agendar por WhatsApp" : ctaLabel}</a>
           </div>
         </div>
       </section>
