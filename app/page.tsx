@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Header, Footer, WhatsAppFloat, Eyebrow, ctaHref, ctaLabel } from "./ui";
 import { Reveal, Parallax } from "./motion";
-import { ScrollProgress, LaserProceso, Stats, HeroTitle, Magnetic, LightThread, PielReveal } from "./gsap";
+import { ScrollProgress, LaserScroll, Stats, HeroTitle, Magnetic, LightThread, PielReveal } from "./gsap";
 import { SEDES, ZONAS, FAQ } from "@/lib/site";
 
 const faqJsonLd = {
@@ -96,8 +96,27 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ESCENA LÁSER — pinned + scrub (GSAP) */}
-      <LaserProceso />
+      {/* TRATAMIENTO REAL — video del cliente con scroll-3D (canvas + image sequence) */}
+      <LaserScroll />
+
+      {/* FOTOS REALES — tecnología y manos del equipo */}
+      <section className="real-band">
+        <Reveal>
+          <Eyebrow>EN SEDE</Eyebrow>
+          <h2 style={{ fontFamily: "'Oswald',sans-serif", fontWeight: 300, fontSize: "clamp(26px,5vw,40px)", letterSpacing: ".06em", margin: "8px 0 10px", color: "#2e1638" }}>Tecnología real, manos expertas</h2>
+          <p style={{ fontSize: 16, lineHeight: 1.7, color: "#5a4a66", maxWidth: 620, margin: "0 0 26px" }}>
+            Cada sesión la realiza una profesional con láser de diodo de cabezal frío. Nada de stock: así se ve un tratamiento en Adiós Vellos.
+          </p>
+        </Reveal>
+        <div className="real-grid">
+          <Reveal>
+            <div className="real-ph"><Image src="/fotos/trat-1.jpg" alt="Sesión de depilación láser de diodo en Adiós Vellos" width={1080} height={1350} sizes="(max-width:760px) 100vw, 540px" style={{ width: "100%", height: "100%", objectFit: "cover" }} /></div>
+          </Reveal>
+          <Reveal delay={100}>
+            <div className="real-ph"><Image src="/fotos/trat-2.jpg" alt="Profesional aplicando láser de diodo en una sesión" width={1080} height={1350} sizes="(max-width:760px) 100vw, 540px" style={{ width: "100%", height: "100%", objectFit: "cover" }} /></div>
+          </Reveal>
+        </div>
+      </section>
 
       {/* ANTES / DESPUÉS — slider de piel */}
       <PielReveal />

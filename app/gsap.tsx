@@ -21,68 +21,106 @@ export function ScrollProgress() {
   return <div ref={ref} style={{ position: "fixed", top: 0, left: 0, height: 3, width: "100%", transform: "scaleX(0)", background: "linear-gradient(90deg,#9a5bb0,#cbaad9,#763088)", zIndex: 60 }} />;
 }
 
-// vellos repartidos por toda la piel (deterministas → sin mismatch SSR)
-const HAIRS = [
-  { x: 12, y: 19, len: 26, ang: -8 }, { x: 25, y: 29, len: 34, ang: 6 }, { x: 38, y: 17, len: 22, ang: -3 },
-  { x: 51, y: 33, len: 38, ang: 4 }, { x: 63, y: 23, len: 28, ang: -6 }, { x: 76, y: 29, len: 32, ang: 7 },
-  { x: 87, y: 20, len: 24, ang: -2 }, { x: 18, y: 47, len: 30, ang: 5 }, { x: 32, y: 55, len: 36, ang: -7 },
-  { x: 46, y: 49, len: 26, ang: 3 }, { x: 59, y: 59, len: 34, ang: -4 }, { x: 71, y: 51, len: 28, ang: 6 },
-  { x: 83, y: 57, len: 32, ang: -5 }, { x: 28, y: 71, len: 30, ang: 4 }, { x: 55, y: 73, len: 26, ang: -6 },
-  { x: 75, y: 69, len: 30, ang: 5 },
+// ===== LaserScroll: el VIDEO REAL del tratamiento, fotograma a fotograma con el scroll =====
+// Técnica Apple/OPTIKKA: canvas + secuencia de imágenes (no video.currentTime). Frames en /public/laser.
+const LS_CAPS = [
+  "Láser de diodo, última tecnología",
+  "Cabezal frío · prácticamente sin dolor",
+  "Resultados visibles desde la primera sesión",
+  "También empareja y aclara la piel",
 ];
 
-// Escena de láser: pinned + scrubbed. El haz baja y DISPARA cada vello (destello + onda), deja piel suave.
-export function LaserProceso() {
-  const ref = useRef<HTMLDivElement>(null);
+export function LaserScroll() {
+  const sec = useRef<HTMLDivElement>(null);
+  const cvRef = useRef<HTMLCanvasElement>(null);
   useGSAP(() => {
-    if (reduce()) return;
-    const D = 10;
+    const cv = cvRef.current, host = sec.current;
+    if (!cv || !host) return;
+    const ctx = cv.getContext("2d", { alpha: false });
+    if (!ctx) return;
+    const mobile = window.matchMedia("(max-width: 640px)").matches;
+    const COUNT = mobile ? 80 : 120;
+    const dir = mobile ? "mobile" : "desktop";
+    const url = (i: number) => `/laser/${dir}/f_${String(i + 1).padStart(3, "0")}.webp`;
+    const frames: HTMLImageElement[] = [];
+    let curr = -1;
+
+    // dibuja el fotograma idx con cover-fit sobre el lienzo (ya escalado por DPR)
+    const draw = (idx: number, force = false) => {
+      if (idx < 0 || (idx === curr && !force)) return;
+      const img = frames[idx];
+      if (!img || !img.naturalWidth) return;
+      curr = idx;
+      const cw = cv.width, ch = cv.height, cr = cw / ch;
+      const iw = img.naturalWidth, ih = img.naturalHeight, ir = iw / ih;
+      let sx, sy, sw, sh;
+      if (cr > ir) { sw = iw; sh = iw / cr; sx = 0; sy = (ih - sh) / 2; }
+      else { sh = ih; sw = ih * cr; sx = (iw - sw) / 2; sy = 0; }
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, cw, ch);
+    };
+    const fit = () => {
+      const DPR = Math.min(window.devicePixelRatio || 1, 2);
+      const r = cv.getBoundingClientRect();
+      cv.width = Math.max(1, Math.round(r.width * DPR));
+      cv.height = Math.max(1, Math.round(r.height * DPR));
+      draw(curr < 0 ? 0 : curr, true);
+    };
+    const loadFrame = (i: number) => {
+      if (frames[i]) return;
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => { if (i === Math.max(0, curr)) draw(i, true); };
+      img.src = url(i);
+      frames[i] = img;
+    };
+
+    loadFrame(0);
+    fit();
+    window.addEventListener("resize", fit);
+
+    if (reduce()) {
+      // sin movimiento: primer fotograma + primer texto fijos
+      gsap.set(".ls-cap-1", { opacity: 1 });
+      gsap.set(".ls-bar", { scaleX: 1 });
+      return () => window.removeEventListener("resize", fit);
+    }
+
+    // carga escalonada (patrón OPTIKKA): prioridad + lotes en background
+    const PRI = 12;
+    for (let i = 1; i < PRI && i < COUNT; i++) loadFrame(i);
+    const queue = Array.from({ length: Math.max(0, COUNT - PRI) }, (_, i) => i + PRI);
+    const batch = () => { const b = queue.splice(0, 6); if (!b.length) return; b.forEach(loadFrame); setTimeout(batch, 30); };
+    setTimeout(batch, 120);
+
+    const playhead = { f: 0 };
+    const dist = mobile ? 190 : 240; // ~2vh/frame
     const tl = gsap.timeline({
-      scrollTrigger: { trigger: ref.current, start: "top top", end: "+=320%", pin: true, scrub: 1, anticipatePin: 1 },
+      scrollTrigger: { trigger: host, start: "top top", end: `+=${dist}%`, pin: true, scrub: 0.6, anticipatePin: 1 },
     });
-    // el haz recorre la piel de arriba a abajo
-    tl.fromTo(".lp-beam", { top: "1%", opacity: 1 }, { top: "95%", ease: "none", duration: D }, 0);
-    // brillo de piel suave que crece + barrido de luz
-    tl.to(".lp-glow", { opacity: 1, duration: D * 0.55, ease: "power1.out" }, D * 0.45)
-      .fromTo(".lp-sheen2", { xPercent: -60, opacity: 0 }, { xPercent: 60, opacity: 1, duration: D * 0.4, ease: "power1.inOut" }, D * 0.55)
-      .to(".lp-sheen2", { opacity: 0, duration: D * 0.15, ease: "power1.in" }, D * 0.9);
-    // pasos
-    tl.to(".lp-step-1", { opacity: 0, y: -14, duration: 0.8 }, D * 0.26)
-      .fromTo(".lp-step-2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8 }, D * 0.30)
-      .to(".lp-step-2", { opacity: 0, y: -14, duration: 0.8 }, D * 0.64)
-      .fromTo(".lp-step-3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8 }, D * 0.70);
-    // ZAP por vello, sincronizado a la posición vertical del haz
-    HAIRS.forEach((h, i) => {
-      const at = ((h.y - 1) / (95 - 1)) * D;
-      const s = `.lp-spot-${i}`;
-      tl.to(`${s} .lp-spark`, { opacity: 1, scale: 1.5, duration: 0.05, ease: "none" }, at)
-        .to(`${s} .lp-spark`, { opacity: 0, scale: 0.6, duration: 0.22, ease: "power1.out" }, at + 0.05)
-        .fromTo(`${s} .lp-ring`, { scale: 0, opacity: 0.85 }, { scale: 2.6, opacity: 0, duration: 0.45, ease: "power2.out" }, at)
-        .to(`${s} .lp-hair`, { scaleY: 0, opacity: 0, duration: 0.32, ease: "power1.in" }, at + 0.03);
-    });
-  }, { scope: ref });
+    tl.to(playhead, { f: COUNT - 1, ease: "none", duration: 10, onUpdate: () => draw(Math.round(playhead.f)) }, 0);
+    tl.fromTo(".ls-bar", { scaleX: 0 }, { scaleX: 1, ease: "none", duration: 10 }, 0);
+    const cap = (n: number, inAt: number, outAt: number) => {
+      tl.fromTo(`.ls-cap-${n}`, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, inAt)
+        .to(`.ls-cap-${n}`, { opacity: 0, y: -16, duration: 0.5, ease: "power2.in" }, outAt);
+    };
+    cap(1, 0.3, 2.5); cap(2, 2.8, 5.0); cap(3, 5.3, 7.5); cap(4, 7.8, 9.7);
+
+    return () => { window.removeEventListener("resize", fit); tl.scrollTrigger?.kill(); tl.kill(); };
+  }, { scope: sec });
 
   return (
-    <section ref={ref} className="lp-sec">
-      <div className="lp-stage">
-        <div className="lp-steps">
-          <div className="lp-step lp-step-1"><span>01</span> Vello a tratar</div>
-          <div className="lp-step lp-step-2"><span>02</span> Láser de diodo</div>
-          <div className="lp-step lp-step-3"><span>03</span> Piel suave</div>
+    <section ref={sec} className="ls-sec" aria-label="El tratamiento de depilación láser en Adiós Vellos">
+      <div className="ls-stage">
+        <Eyebrow><span style={{ color: "#cbaad9" }}>EL TRATAMIENTO · DE VERDAD</span></Eyebrow>
+        <div className="ls-frame">
+          <canvas ref={cvRef} className="ls-canvas" />
+          <span className="ls-scrim" aria-hidden="true" />
+          <div className="ls-caps" aria-hidden="true">
+            {LS_CAPS.map((c, i) => <p key={i} className={`ls-cap ls-cap-${i + 1}`}>{c}</p>)}
+          </div>
+          <div className="ls-track"><span className="ls-bar" /></div>
         </div>
-        <div className="lp-panel">
-          <div className="lp-glow" />
-          <span className="lp-sheen2" />
-          {HAIRS.map((h, i) => (
-            <span key={i} className={`lp-spot lp-spot-${i}`} style={{ left: `${h.x}%`, top: `${h.y}%` }}>
-              <span className="lp-hair" style={{ height: h.len, transform: `rotate(${h.ang}deg)` }} />
-              <span className="lp-ring" />
-              <span className="lp-spark" />
-            </span>
-          ))}
-          <div className="lp-beam" />
-        </div>
-        <p className="lp-caption">Así funciona la depilación láser de diodo</p>
+        <p className="ls-foot">Depilación láser de diodo · grabado en sede</p>
       </div>
     </section>
   );
