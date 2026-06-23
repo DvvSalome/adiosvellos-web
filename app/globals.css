@@ -21,6 +21,7 @@ body {
 h1, h2, h3 { color: var(--ink); }
 a { color: inherit; text-decoration: none; }
 ::selection { background: rgba(154, 91, 176, .25); }
+a:focus-visible, button:focus-visible { outline: 3px solid #9a5bb0; outline-offset: 3px; border-radius: 6px; }
 
 .wa-float {
   position: fixed; right: 18px; bottom: 18px; z-index: 50;
