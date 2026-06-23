@@ -18,15 +18,19 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <Header />
 
-      {/* HERO con parallax */}
-      <section style={{ background: "linear-gradient(118deg,#2a1433 0%,#5a2570 55%,#763088 100%)", color: "#fff", position: "relative", overflow: "hidden" }}>
-        <Parallax speed={0.35} style={{ position: "absolute", inset: 0, zIndex: 0 }}>
-          <span style={{ ...orb("#9a5bb066"), right: -120, top: -140, width: 520, height: 520 }} />
+      {/* HERO con fondo visual (malla aurora + grano) y parallax */}
+      <section className="hero-grain" style={{ color: "#fff", position: "relative", overflow: "hidden" }}>
+        <Parallax speed={0.18} style={{ position: "absolute", inset: 0, zIndex: 0 }}>
+          <div className="hero-bg" />
         </Parallax>
-        <Parallax speed={0.6} style={{ position: "absolute", inset: 0, zIndex: 0 }}>
+        <Parallax speed={0.4} style={{ position: "absolute", inset: 0, zIndex: 0 }}>
+          <span style={{ ...orb("#e6c9f055"), right: -120, top: -140, width: 520, height: 520 }} />
+        </Parallax>
+        <Parallax speed={0.65} style={{ position: "absolute", inset: 0, zIndex: 0 }}>
           <span style={{ ...orb("#cbaad94d"), left: -100, bottom: -180, width: 380, height: 380 }} />
         </Parallax>
-        <div style={{ maxWidth: 1120, margin: "0 auto", padding: "104px 24px 110px", position: "relative", zIndex: 1 }}>
+        <div className="hero-veil" />
+        <div style={{ maxWidth: 1120, margin: "0 auto", padding: "112px 24px 118px", position: "relative", zIndex: 1 }}>
           <Eyebrow><span style={{ color: "#cbaad9" }}>DEPILACIÓN LÁSER DIODO · CÚCUTA · IBAGUÉ · BARRANQUILLA</span></Eyebrow>
           <h1 style={{ fontFamily: "'Oswald',sans-serif", fontWeight: 300, fontSize: "clamp(40px,7vw,78px)", lineHeight: .98, letterSpacing: ".02em", color: "#fff", margin: "16px 0 0", maxWidth: 780 }}>
             Dile <span style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: "italic", fontWeight: 500, color: "#e6c9f0" }}>adiós</span> a los vellos.

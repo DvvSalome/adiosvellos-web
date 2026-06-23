@@ -43,6 +43,21 @@ a { color: inherit; text-decoration: none; }
 .reveal-card { transition: transform .2s ease, box-shadow .2s ease; }
 .reveal-card:hover { transform: translateY(-4px); box-shadow: 0 22px 50px rgba(46,22,56,.16); }
 
+/* fondo visual del hero: malla de luz (aurora) + grano sutil */
+.hero-bg {
+  position: absolute; inset: -12% -4%;
+  background:
+    radial-gradient(55% 60% at 18% 22%, rgba(199,125,255,.55), transparent 62%),
+    radial-gradient(45% 55% at 84% 12%, rgba(230,201,240,.40), transparent 60%),
+    radial-gradient(70% 75% at 72% 92%, rgba(90,37,112,.75), transparent 62%),
+    linear-gradient(118deg, #25102e 0%, #5a2570 55%, #763088 100%);
+}
+.hero-grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .10; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.hero-veil { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(20,8,28,.15) 0%, rgba(20,8,28,0) 35%, rgba(20,8,28,.45) 100%); }
+
 /* reveal on scroll */
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
 .reveal.in { opacity: 1; transform: none; }
