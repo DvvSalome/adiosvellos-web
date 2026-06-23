@@ -26,7 +26,7 @@ export type Sede = {
 };
 
 export const SEDES: Sede[] = [
-  { slug: "cucuta", ciudad: "Cúcuta", departamento: "Norte de Santander", direccion: "Calle 2N # 0A-40, Barrio Lleras", telefono: "+57 318 706 0686", whatsapp: "573187060686", mapsUrl: "" },
+  { slug: "cucuta", ciudad: "Cúcuta", departamento: "Norte de Santander", direccion: "Calle 2N # 0A-40, Barrio Lleras", telefono: "+57 318 706 0686", whatsapp: "573187060686", mapsUrl: "https://www.google.com/maps/place/Adi%C3%B3s+Vellos+Colombia/@7.8998193,-72.5044539,17z/data=!3m1!4b1!4m6!3m5!1s0x8e66454b7da8657d:0xca2e1c9f5eb5ac02!8m2!3d7.8998193!4d-72.501879", geo: { lat: 7.8998193, lng: -72.501879 } },
   { slug: "ibague", ciudad: "Ibagué", departamento: "Tolima", direccion: "Cra. 4D # 35-51, Barrio Cádiz", telefono: "+57 315 976 0659", whatsapp: "573159760659", mapsUrl: "" },
   { slug: "barranquilla", ciudad: "Barranquilla", departamento: "Atlántico", direccion: "", telefono: "", mapsUrl: "" },
 ];

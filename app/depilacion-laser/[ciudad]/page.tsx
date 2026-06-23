@@ -38,6 +38,7 @@ export default async function SedePage({ params }: { params: Promise<{ ciudad: s
     address: { "@type": "PostalAddress", addressLocality: s.ciudad, addressRegion: s.departamento, addressCountry: "CO", streetAddress: s.direccion || undefined },
     ...(s.telefono ? { telephone: s.telefono } : {}),
     ...(s.geo ? { geo: { "@type": "GeoCoordinates", latitude: s.geo.lat, longitude: s.geo.lng } } : {}),
+    ...(s.mapsUrl ? { hasMap: s.mapsUrl } : {}),
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
