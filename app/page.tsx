@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Header, Footer, WhatsAppFloat, Eyebrow, ctaHref, ctaLabel } from "./ui";
 import { Reveal, Parallax } from "./motion";
-import { ScrollProgress, LaserProceso, Stats } from "./gsap";
+import { ScrollProgress, LaserProceso, Stats, HeroTitle, Magnetic, LightThread, PielReveal } from "./gsap";
 import { SEDES, ZONAS, FAQ } from "@/lib/site";
 
 const faqJsonLd = {
@@ -35,15 +35,19 @@ export default function Home() {
         <div className="hero-veil" />
         <div style={{ maxWidth: 1120, margin: "0 auto", padding: "112px 24px 118px", position: "relative", zIndex: 1 }}>
           <Eyebrow><span style={{ color: "#cbaad9" }}>DEPILACIÓN LÁSER DIODO · CÚCUTA · IBAGUÉ · BARRANQUILLA</span></Eyebrow>
-          <h1 style={{ fontFamily: "'Oswald',sans-serif", fontWeight: 300, fontSize: "clamp(40px,7vw,78px)", lineHeight: .98, letterSpacing: ".02em", color: "#fff", margin: "16px 0 0", maxWidth: 780 }}>
+          <HeroTitle>
             Dile <span style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: "italic", fontWeight: 500, color: "#e6c9f0" }}>adiós</span> a los vellos.
-          </h1>
+          </HeroTitle>
           <p style={{ fontSize: 19, color: "#e6d5ee", maxWidth: 560, margin: "22px 0 0", lineHeight: 1.6 }}>
             Depilación láser de diodo: resultados duraderos, seguros y para todo tipo de piel. Agendá tu valoración hoy.
           </p>
           <div style={{ display: "flex", gap: 14, marginTop: 34, flexWrap: "wrap" }}>
-            <a href={ctaHref()} target="_blank" rel="noopener" className="btn btn-primary" style={{ background: "#fff", color: "#703080" }}>{ctaLabel}</a>
-            <a href="#zonas" className="btn btn-ghost">Ver zonas</a>
+            <Magnetic>
+              <a href={ctaHref()} target="_blank" rel="noopener" className="btn btn-primary" style={{ background: "#fff", color: "#703080" }}>{ctaLabel}</a>
+            </Magnetic>
+            <Magnetic strength={0.2}>
+              <a href="#zonas" className="btn btn-ghost">Ver zonas</a>
+            </Magnetic>
           </div>
         </div>
       </section>
@@ -65,6 +69,9 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* hilo de luz divisor */}
+      <LightThread />
 
       {/* STATS animados */}
       <section style={{ padding: "34px 0 8px" }}>
@@ -91,6 +98,9 @@ export default function Home() {
 
       {/* ESCENA LÁSER — pinned + scrub (GSAP) */}
       <LaserProceso />
+
+      {/* ANTES / DESPUÉS — slider de piel */}
+      <PielReveal />
 
       {/* SEDES */}
       <section style={{ maxWidth: 1120, margin: "0 auto", padding: "50px 24px" }}>
@@ -136,7 +146,9 @@ export default function Home() {
             <Image src="/assets/logo-wht.png" alt="Adiós Vellos" width={120} height={60} style={{ height: 54, width: "auto", margin: "0 auto" }} />
             <h2 style={{ fontFamily: "'Oswald',sans-serif", fontWeight: 300, fontSize: 34, letterSpacing: ".06em", color: "#fff", margin: "18px 0 8px" }}>Empezá tu tratamiento hoy</h2>
             <p style={{ color: "#e6d5ee", margin: "0 0 24px" }}>Escribinos y agendá tu valoración en la sede más cercana.</p>
-            <a href={ctaHref()} target="_blank" rel="noopener" className="btn btn-primary" style={{ background: "#fff", color: "#703080" }}>{ctaLabel}</a>
+            <Magnetic>
+              <a href={ctaHref()} target="_blank" rel="noopener" className="btn btn-primary" style={{ background: "#fff", color: "#703080" }}>{ctaLabel}</a>
+            </Magnetic>
           </div>
         </Reveal>
       </section>
