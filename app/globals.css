@@ -26,33 +26,29 @@ a:focus-visible, button:focus-visible { outline: 3px solid #9a5bb0; outline-offs
 .skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; background: #2a1433; color: #fff; padding: 10px 16px; border-radius: 0 0 8px 0; font-family: 'Oswald',sans-serif; letter-spacing: .06em; }
 .skip-link:focus { left: 0; }
 
-/* FAB de WhatsApp: círculo verde + etiqueta 'Escríbenos' que sale al hover (sobre plum, buen contraste) */
-.wa-float { position: fixed; right: 22px; bottom: 22px; z-index: 50; display: inline-flex; align-items: center; text-decoration: none; }
-.wa-float .wa-label {
-  display: flex; align-items: center; white-space: nowrap; pointer-events: none;
-  background: #2a1433; color: #fff; font-family: 'Oswald',sans-serif; font-weight: 500; font-size: 14px; letter-spacing: .06em;
-  height: 42px; padding: 0 30px 0 20px; border-radius: 999px 0 0 999px; margin-right: -24px;
-  box-shadow: 0 10px 28px rgba(46,22,56,.35);
-  opacity: 0; transform: translateX(16px); transition: transform .3s cubic-bezier(.2,.8,.2,1), opacity .3s ease;
+/* Asistente de contacto: FAB morado de marca + puntito 'online' verde + burbuja de saludo */
+.wa-float { position: fixed; right: 22px; bottom: 22px; z-index: 50; }
+.wa-btn {
+  position: relative; display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; color: #fff; text-decoration: none;
+  background: radial-gradient(130% 130% at 30% 22%, #a865c0, #5a2570 58%, #2a1433);
+  box-shadow: 0 14px 34px rgba(90,37,112,.5), 0 2px 6px rgba(0,0,0,.25); transition: transform .25s ease;
 }
-.wa-float .wa-btn {
-  position: relative; z-index: 2; width: 58px; height: 58px; border-radius: 50%;
-  display: grid; place-items: center; color: #fff;
-  background: radial-gradient(120% 120% at 30% 25%, #3ce06f, #1faf53 55%, #149048);
-  box-shadow: 0 12px 30px rgba(37,211,102,.5), 0 2px 6px rgba(0,0,0,.2);
-  transition: transform .25s ease;
-}
-.wa-float .wa-btn svg { display: block; }
-.wa-float .wa-btn::after {
-  content: ""; position: absolute; inset: -6px; border-radius: 50%;
-  border: 2px solid rgba(46,224,111,.5); animation: waPulse 2.6s ease-out infinite;
-}
+.wa-btn:hover { transform: scale(1.06); }
+.wa-btn .wa-glyph { display: block; }
+.wa-btn::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid rgba(168,101,192,.55); animation: waPulse 2.6s ease-out infinite; }
 @keyframes waPulse { 0% { transform: scale(.78); opacity: .8; } 70% { transform: scale(1.55); opacity: 0; } 100% { opacity: 0; } }
-.wa-float:hover .wa-label { opacity: 1; transform: translateX(0); }
-.wa-float:hover .wa-btn { transform: scale(1.05); }
-.wa-float:focus-visible .wa-label { opacity: 1; transform: translateX(0); }
-@media (prefers-reduced-motion: reduce) { .wa-float .wa-btn::after { display: none; } }
-@media (hover: none) { .wa-float .wa-label { display: none; } }
+.wa-badge { position: absolute; right: 3px; bottom: 3px; width: 15px; height: 15px; border-radius: 50%; background: #25d366; border: 2.5px solid #fff; }
+.wa-bubble {
+  position: absolute; right: 0; bottom: 76px; width: 230px; display: block; text-decoration: none;
+  background: #fff; color: #2e1638; font-family: 'Jost',sans-serif; font-size: 13.5px; line-height: 1.45;
+  padding: 13px 16px; border-radius: 16px 16px 4px 16px; box-shadow: 0 14px 34px rgba(46,22,56,.24);
+  animation: waBubbleIn .35s cubic-bezier(.2,.8,.2,1);
+}
+.wa-bubble b { color: #703080; }
+.wa-bubble::after { content: ""; position: absolute; right: 22px; bottom: -6px; width: 13px; height: 13px; background: #fff; transform: rotate(45deg); }
+.wa-bubble-x { position: absolute; top: 5px; right: 9px; border: 0; background: transparent; color: #b3a6bd; font-size: 13px; cursor: pointer; line-height: 1; }
+@keyframes waBubbleIn { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .wa-btn::after { display: none; } .wa-bubble { animation: none; } }
 
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
