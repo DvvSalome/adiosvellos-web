@@ -1,0 +1,14 @@
+# Adiós Vellos · Depilación Láser de Diodo
+
+> Clínica de depilación láser de diodo con sedes en Cúcuta, Ibagué y Barranquilla (Colombia). Resultados duraderos, seguros y para todo tipo de piel. Se agenda por Instagram @adiosvellos_col.
+
+## Sedes
+- [Depilación láser en Cúcuta](https://adiosvellos-web.vercel.app/depilacion-laser/cucuta): sede en Cúcuta, Norte de Santander.
+- [Depilación láser en Ibagué](https://adiosvellos-web.vercel.app/depilacion-laser/ibague): sede en Ibagué, Tolima.
+- [Depilación láser en Barranquilla](https://adiosvellos-web.vercel.app/depilacion-laser/barranquilla): sede en Barranquilla, Atlántico.
+
+## Servicios
+Depilación láser de diodo por zona: axilas, piernas completas, bozo y rostro, bikini, espalda y pecho, brazos. Cada tratamiento inicia con una valoración para ajustar los parámetros al fototipo de la piel.
+
+## Contacto
+- Instagram: https://www.instagram.com/adiosvellos_col/

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { SITE_URL, NEGOCIO, SEDES } from "@/lib/site";
+import { SITE_URL, NEGOCIO, SEDES, ZONAS } from "@/lib/site";
 import { GeoBanner } from "./GeoBanner";
 
 export const metadata: Metadata = {
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
 const orgJsonLd = {
   "@context": "https://schema.org",
   "@type": "HealthAndBeautyBusiness",
+  "@id": `${SITE_URL}/#org`,
   name: NEGOCIO.nombre,
   slogan: NEGOCIO.tagline,
   description: NEGOCIO.descripcion,
@@ -33,7 +34,14 @@ const orgJsonLd = {
   image: `${SITE_URL}/assets/logo-purple.png`,
   sameAs: [NEGOCIO.instagram],
   areaServed: SEDES.map((s) => ({ "@type": "City", name: s.ciudad })),
-  makesOffer: { "@type": "Offer", itemOffered: { "@type": "Service", name: NEGOCIO.servicio } },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Depilación láser de diodo por zona",
+    itemListElement: ZONAS.map((z) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: `Depilación láser de ${z.nombre.toLowerCase()}`, serviceType: NEGOCIO.servicio },
+    })),
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -44,6 +52,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600&family=Jost:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
+        {/* marca JS activo ANTES del paint: el estado oculto de las animaciones solo aplica con JS,
+            así los crawlers de IA sin JS ven todo el contenido visible */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js-anim')" }} />
       </head>
       <body><GeoBanner />{children}</body>
     </html>

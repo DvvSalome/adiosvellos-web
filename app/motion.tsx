@@ -1,6 +1,6 @@
 "use client";
 import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
-import type { ReactNode, CSSProperties } from "react";
+import { useRef, useState, useEffect, type ReactNode, type CSSProperties } from "react";
 
 // Capa parallax ligada al scroll de la página (Framer Motion).
 // speed = px de desplazamiento en Y al llegar a 800px de scroll (negativo = sube).
@@ -13,18 +13,25 @@ export function Parallax({ children, speed = 100, zoom = false, style }: { child
   return <motion.div style={{ y, scale, willChange: "transform", ...style }}>{children}</motion.div>;
 }
 
-// Aparición suave al entrar en viewport.
+// Aparición suave al entrar en viewport — basada en CLASES CSS (no opacity inline).
+// El estado oculto solo aplica bajo .js-anim (ver globals.css), así un crawler sin JS
+// ve el contenido visible. IntersectionObserver agrega .in para animar.
 export function Reveal({ children, delay = 0, style }: { children: ReactNode; delay?: number; style?: CSSProperties }) {
-  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } },
+      { threshold: 0.15, rootMargin: "0px 0px -10% 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
-    <motion.div
-      initial={reduce ? false : { opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10% 0px" }}
-      transition={{ duration: 0.7, delay: delay / 1000, ease: [0.22, 1, 0.36, 1] }}
-      style={style}
-    >
+    <div ref={ref} className={"reveal" + (seen ? " in" : "")} style={{ transitionDelay: `${delay}ms`, ...style }}>
       {children}
-    </motion.div>
+    </div>
   );
 }

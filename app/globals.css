@@ -161,9 +161,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid #9a5bb0; outline-offs
 .lp-glow { position: absolute; inset: 0; opacity: 0; background: radial-gradient(60% 60% at 50% 55%, rgba(255,255,255,.7), transparent 70%); }
 .lp-caption { margin-top: 22px; font-family: 'Cormorant Garamond',serif; font-style: italic; font-size: 18px; color: #8a7795; }
 
-/* reveal on scroll */
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
-.reveal.in { opacity: 1; transform: none; }
+/* reveal on scroll — visible por defecto; el estado oculto SOLO aplica con JS (.js-anim),
+   así los crawlers sin JS ven todo el contenido (mejor GEO) */
+.reveal { transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
+.js-anim .reveal { opacity: 0; transform: translateY(28px); }
+.js-anim .reveal.in { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

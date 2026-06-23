@@ -82,9 +82,12 @@ export default async function SedePage({ params }: { params: Promise<{ ciudad: s
           ajustar los parámetros a tu fototipo y zona. Atendemos a {s.ciudad} y alrededores en {s.departamento}.
         </p>
 
-        <div style={{ marginTop: 18, padding: "16px 20px", background: "#f5eff8", border: "1px dashed #cbb6d6", borderRadius: 10, fontSize: 14, color: "#6a5c74" }}>
-          📍 <b>{s.direccion || "Dirección por confirmar"}</b>{s.telefono ? ` · ☎ ${s.telefono}` : ""} — {s.ciudad}, {s.departamento}.
-          {!s.direccion && " (Cargá la dirección y teléfono reales para activar el mapa y el perfil de Google.)"}
+        <div style={{ marginTop: 18, padding: "16px 20px", background: "#f5eff8", border: "1px solid #e6dbec", borderRadius: 10, fontSize: 14, color: "#6a5c74" }}>
+          {s.direccion ? (
+            <>📍 <b>{s.direccion}</b>{s.telefono ? ` · ☎ ${s.telefono}` : ""} — {s.ciudad}, {s.departamento}.</>
+          ) : (
+            <>📍 Atendemos en <b>{s.ciudad}, {s.departamento}</b>. Escribinos por Instagram para agendar tu cita.</>
+          )}
         </div>
 
         <h3 style={{ fontFamily: "'Oswald',sans-serif", fontWeight: 500, fontSize: 20, letterSpacing: ".06em", margin: "40px 0 16px" }}>Zonas que tratamos en {s.ciudad}</h3>
