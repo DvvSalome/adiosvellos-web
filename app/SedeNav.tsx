@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SEDES } from "@/lib/site";
 
@@ -7,12 +8,13 @@ const getCookie = (n: string) => (typeof document !== "undefined" ? document.coo
 
 export function SedeNav() {
   const [active, setActive] = useState<string | null>(null);
+  const pathname = usePathname();
   useEffect(() => {
     const c = getCookie("av_sede");
     if (c) setActive(c);
     // si la cookie aún no está (primera visita), preguntá al endpoint geo
     else fetch("/api/geo").then((r) => r.json()).then((d) => d?.sede && setActive(d.sede)).catch(() => {});
-  }, []);
+  }, [pathname]); // reevalúa al navegar (p. ej. tras elegir sede en el banner)
 
   return (
     <>

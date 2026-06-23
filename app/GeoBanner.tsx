@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 const CIUDAD: Record<string, string> = { cucuta: "Cúcuta", ibague: "Ibagué", barranquilla: "Barranquilla" };
@@ -10,6 +11,7 @@ const setCookie = (v: string) => { document.cookie = `av_sede=${v};path=/;max-ag
 
 export function GeoBanner() {
   const [sede, setSede] = useState<string | null>(null);
+  const router = useRouter();
 
   useEffect(() => {
     if (sessionStorage.getItem("av_geo_dismiss")) return;
@@ -28,7 +30,7 @@ export function GeoBanner() {
 
   if (!sede) return null;
 
-  const cambiar = (e: React.ChangeEvent<HTMLSelectElement>) => { setCookie(e.target.value); setSede(e.target.value); };
+  const cambiar = (e: React.ChangeEvent<HTMLSelectElement>) => { const v = e.target.value; setCookie(v); setSede(v); router.push(`/depilacion-laser/${v}`); };
   const cerrar = () => { sessionStorage.setItem("av_geo_dismiss", "1"); setSede(null); };
 
   return (
