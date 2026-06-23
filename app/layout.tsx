@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { SITE_URL, NEGOCIO, SEDES, ZONAS } from "@/lib/site";
+import { SITE_URL, NEGOCIO, SEDES, ZONAS, GOOGLE_SITE_VERIFICATION } from "@/lib/site";
 import { GeoBanner } from "./GeoBanner";
 
 export const metadata: Metadata = {
@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   },
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
+  verification: GOOGLE_SITE_VERIFICATION ? { google: GOOGLE_SITE_VERIFICATION } : undefined,
 };
 
 const orgJsonLd = {

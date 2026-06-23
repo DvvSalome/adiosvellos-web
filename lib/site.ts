@@ -2,6 +2,10 @@
 // para que el geo-SEO y los datos estructurados rankeen de verdad.
 export const SITE_URL = "https://adiosvellos-web.vercel.app"; // cambiar al dominio real
 
+// Token de Google Search Console (método "Etiqueta HTML"). Pegar el valor del
+// content="..." que da GSC y desplegar → la verificación pasa sola.
+export const GOOGLE_SITE_VERIFICATION = "";
+
 export const NEGOCIO = {
   nombre: "Adiós Vellos",
   tagline: "Dile adiós a los vellos",
