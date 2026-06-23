@@ -282,10 +282,21 @@ export function LightThread() {
 }
 
 // ===== PielReveal: slider antes/después (piel con vello -> piel suave) =====
-const FOLLICLES = Array.from({ length: 52 }, (_, i) => {
-  const r = ((i * 9301 + 49297) % 233280) / 233280;
-  const r2 = (((i + 7) * 9301 + 49297) % 233280) / 233280;
-  return { x: 4 + ((i * 13) % 92) + (r - 0.5) * 4, y: 18 + r2 * 70, len: 7 + r * 7, ang: (r2 - 0.5) * 34 };
+// vellos deterministas (sin Math.random → sin mismatch SSR): cada uno con largo,
+// inclinación, curvatura, grosor y tono propios para que se vean reales y no "peinados".
+const FOLLICLES = Array.from({ length: 95 }, (_, i) => {
+  const a = ((i * 9301 + 49297) % 233280) / 233280;
+  const b = (((i + 11) * 4099 + 25117) % 233280) / 233280;
+  const c = (((i + 23) * 6173 + 1559) % 233280) / 233280;
+  return {
+    x: 1.5 + ((i * 71) % 97) + (a - 0.5) * 2.5,
+    y: 8 + b * 86,
+    len: 5 + a * 8,
+    ang: (c - 0.5) * 30,      // inclinación ±15°
+    curve: (b - 0.5) * 2.6,   // curvatura lateral del pelo
+    w: 0.5 + c * 0.9,         // grosor (px, trazo no escalado)
+    light: 24 + Math.round(a * 24), // tono: claro = vello fino, oscuro = grueso
+  };
 });
 
 export function PielReveal() {
@@ -353,9 +364,19 @@ export function PielReveal() {
           <div className="pr-fill-inner">
             <div className="pr-skin pr-skin--hairy">
               <svg className="pr-follicles" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                {FOLLICLES.map((f, i) => (
-                  <line key={i} x1={f.x} y1={f.y} x2={f.x + Math.sin((f.ang * Math.PI) / 180) * f.len} y2={f.y - Math.cos((f.ang * Math.PI) / 180) * f.len} stroke="#4a2e22" strokeWidth={0.7} strokeLinecap="round" opacity={0.9} />
-                ))}
+                {FOLLICLES.map((f, i) => {
+                  const rad = (f.ang * Math.PI) / 180;
+                  const tx = f.x + Math.sin(rad) * f.len;
+                  const ty = f.y - Math.cos(rad) * f.len;
+                  const cx = (f.x + tx) / 2 + f.curve;
+                  const cy = (f.y + ty) / 2;
+                  return (
+                    <g key={i}>
+                      <ellipse cx={f.x} cy={f.y} rx={0.5} ry={0.9} fill={`hsl(18 34% ${f.light - 12}%)`} opacity={0.5} />
+                      <path d={`M${f.x} ${f.y} Q${cx} ${cy} ${tx} ${ty}`} fill="none" stroke={`hsl(22 40% ${f.light}%)`} strokeWidth={f.w} strokeLinecap="round" vectorEffect="non-scaling-stroke" opacity={0.92} />
+                    </g>
+                  );
+                })}
               </svg>
             </div>
           </div>
