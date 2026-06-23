@@ -1,41 +1,30 @@
 "use client";
-import { useEffect, useRef, useState, type ReactNode, type CSSProperties } from "react";
+import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
+import type { ReactNode, CSSProperties } from "react";
 
-// Aparece suave al entrar en viewport (IntersectionObserver). Soporte amplio, sin libs.
-export function Reveal({ children, delay = 0, style }: { children: ReactNode; delay?: number; style?: CSSProperties }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [seen, setSeen] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } },
-      { threshold: 0.15, rootMargin: "0px 0px -10% 0px" }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return <div ref={ref} className={"reveal" + (seen ? " in" : "")} style={{ transitionDelay: `${delay}ms`, ...style }}>{children}</div>;
+// Capa parallax ligada al scroll de la página (Framer Motion).
+// speed = px de desplazamiento en Y al llegar a 800px de scroll (negativo = sube).
+// zoom = escala sutil para dar profundidad 3D.
+export function Parallax({ children, speed = 100, zoom = false, style }: { children: ReactNode; speed?: number; zoom?: boolean; style?: CSSProperties }) {
+  const reduce = useReducedMotion();
+  const { scrollY } = useScroll();
+  const y = useTransform(scrollY, [0, 800], [0, reduce ? 0 : speed]);
+  const scale = useTransform(scrollY, [0, 800], [1, reduce || !zoom ? 1 : 1.18]);
+  return <motion.div style={{ y, scale, willChange: "transform", ...style }}>{children}</motion.div>;
 }
 
-// Capa parallax: se traslada en Y según el scroll (rAF, passive). speed 0.15–0.5 = sutil.
-export function Parallax({ children, speed = 0.25, style }: { children: ReactNode; speed?: number; style?: CSSProperties }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const rect = el.getBoundingClientRect();
-      const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * -speed;
-      el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); if (raf) cancelAnimationFrame(raf); };
-  }, [speed]);
-  return <div ref={ref} className="parallax" style={{ willChange: "transform", ...style }}>{children}</div>;
+// Aparición suave al entrar en viewport.
+export function Reveal({ children, delay = 0, style }: { children: ReactNode; delay?: number; style?: CSSProperties }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      initial={reduce ? false : { opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-10% 0px" }}
+      transition={{ duration: 0.7, delay: delay / 1000, ease: [0.22, 1, 0.36, 1] }}
+      style={style}
+    >
+      {children}
+    </motion.div>
+  );
 }

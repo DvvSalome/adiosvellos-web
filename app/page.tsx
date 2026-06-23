@@ -20,13 +20,13 @@ export default function Home() {
 
       {/* HERO con fondo visual (malla aurora + grano) y parallax */}
       <section className="hero-grain" style={{ color: "#fff", position: "relative", overflow: "hidden" }}>
-        <Parallax speed={0.18} style={{ position: "absolute", inset: 0, zIndex: 0 }}>
+        <Parallax speed={150} zoom style={{ position: "absolute", inset: 0, zIndex: 0 }}>
           <div className="hero-bg" />
         </Parallax>
-        <Parallax speed={0.4} style={{ position: "absolute", inset: 0, zIndex: 0 }}>
+        <Parallax speed={-130} style={{ position: "absolute", inset: 0, zIndex: 0 }}>
           <span className="float-a" style={{ ...orb("#e6c9f055"), right: -120, top: -140, width: 520, height: 520 }} />
         </Parallax>
-        <Parallax speed={0.65} style={{ position: "absolute", inset: 0, zIndex: 0 }}>
+        <Parallax speed={230} style={{ position: "absolute", inset: 0, zIndex: 0 }}>
           <span className="float-b" style={{ ...orb("#cbaad94d"), left: -100, bottom: -180, width: 380, height: 380 }} />
         </Parallax>
         <div className="hero-veil" />
@@ -44,15 +44,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* MARQUEE de marca */}
-      <div className="marquee" style={{ background: "#2a1433", borderTop: "1px solid #5a2570", borderBottom: "1px solid #5a2570", padding: "13px 0" }}>
-        <div className="marquee-track" style={{ fontFamily: "'Oswald',sans-serif", letterSpacing: ".24em", fontSize: 13, color: "#cbaad9" }}>
-          {[0, 1].map((i) => (
-            <span key={i} style={{ paddingRight: 0 }}>{"DILE ADIÓS A LOS VELLOS · DEPILACIÓN LÁSER DIODO · CÚCUTA · IBAGUÉ · BARRANQUILLA · ".repeat(4)}</span>
-          ))}
-        </div>
-      </div>
 
       {/* PROPUESTA */}
       <section style={{ maxWidth: 1120, margin: "0 auto", padding: "70px 24px 30px" }}>
@@ -92,7 +83,7 @@ export default function Home() {
 
       {/* BANDA PARALLAX (frase de marca) */}
       <section style={{ position: "relative", overflow: "hidden", background: "linear-gradient(118deg,#2a1433,#5a2570)", color: "#fff", margin: "40px 0" }}>
-        <Parallax speed={0.4} style={{ position: "absolute", inset: 0, zIndex: 0 }}>
+        <Parallax speed={-90} style={{ position: "absolute", inset: 0, zIndex: 0 }}>
           <span style={{ ...orb("#9a5bb055"), left: "10%", top: -120, width: 360, height: 360 }} />
           <span style={{ ...orb("#cbaad93d"), right: "8%", bottom: -150, width: 300, height: 300 }} />
         </Parallax>
