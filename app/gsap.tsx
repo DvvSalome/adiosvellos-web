@@ -231,9 +231,9 @@ export function PielReveal() {
   const fillRef = useRef<HTMLDivElement>(null);
   const rectRef = useRef<DOMRect | null>(null);
   const dragging = useRef(false);
-  const posRef = useRef(28);
+  const posRef = useRef(50);
   const rafA = useRef(0);
-  const [ariaPos, setAriaPos] = useState(28);
+  const [ariaPos, setAriaPos] = useState(50);
 
   const measure = useCallback(() => { rectRef.current = stageRef.current?.getBoundingClientRect() ?? null; }, []);
 
@@ -255,13 +255,13 @@ export function PielReveal() {
 
   useGSAP(() => {
     measure();
-    paint(28);
+    paint(50);
     const onResize = () => { measure(); paint(posRef.current); };
     window.addEventListener("resize", onResize);
-    if (reduce()) { paint(56); return () => window.removeEventListener("resize", onResize); }
-    const obj = { v: 18 };
+    if (reduce()) { paint(50); return () => window.removeEventListener("resize", onResize); }
+    const obj = { v: 66 };
     const tween = gsap.to(obj, {
-      v: 62, ease: "power2.out",
+      v: 26, ease: "power2.out",
       onUpdate: () => { if (!dragging.current) paint(obj.v); },
       scrollTrigger: { trigger: ref.current, start: "top 78%", end: "top 30%", scrub: 0.6 },
     });
@@ -282,15 +282,19 @@ export function PielReveal() {
       <div ref={stageRef} className="pr-stage"
         onMouseDown={(e) => onDown(e.clientX)} onMouseMove={(e) => onMove(e.clientX)} onMouseUp={stop} onMouseLeave={stop}
         onTouchStart={(e) => onDown(e.touches[0].clientX)} onTouchMove={(e) => onMove(e.touches[0].clientX)} onTouchEnd={stop}>
-        <div className="pr-skin pr-skin--hairy">
-          <svg className="pr-follicles" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            {FOLLICLES.map((f, i) => (
-              <line key={i} x1={f.x} y1={f.y} x2={f.x + Math.sin((f.ang * Math.PI) / 180) * f.len} y2={f.y - Math.cos((f.ang * Math.PI) / 180) * f.len} stroke="#4a2e22" strokeWidth={0.7} strokeLinecap="round" opacity={0.9} />
-            ))}
-          </svg>
-        </div>
-        <div ref={fillRef} className="pr-fill" style={{ width: "28%" }}>
-          <div className="pr-fill-inner"><div className="pr-skin pr-skin--smooth"><span className="pr-sheen" aria-hidden="true" /></div></div>
+        {/* BASE: piel suave (el resultado) */}
+        <div className="pr-skin pr-skin--smooth"><span className="pr-sheen" aria-hidden="true" /></div>
+        {/* FILL izquierda: piel con vello (el antes), recortada por el wrapper */}
+        <div ref={fillRef} className="pr-fill" style={{ width: "50%" }}>
+          <div className="pr-fill-inner">
+            <div className="pr-skin pr-skin--hairy">
+              <svg className="pr-follicles" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                {FOLLICLES.map((f, i) => (
+                  <line key={i} x1={f.x} y1={f.y} x2={f.x + Math.sin((f.ang * Math.PI) / 180) * f.len} y2={f.y - Math.cos((f.ang * Math.PI) / 180) * f.len} stroke="#4a2e22" strokeWidth={0.7} strokeLinecap="round" opacity={0.9} />
+                ))}
+              </svg>
+            </div>
+          </div>
         </div>
         <div ref={wipeRef} className="pr-wipe">
           <button className="pr-handle" role="slider" aria-label="Revelar piel suave" aria-valuemin={4} aria-valuemax={96} aria-valuenow={ariaPos} aria-valuetext={`${ariaPos}% piel tratada`}
