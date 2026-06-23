@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Header, Footer, WhatsAppFloat, Eyebrow, ctaHref, ctaLabel } from "./ui";
 import { Reveal, Parallax } from "./motion";
+import { ScrollProgress, LaserProceso, Stats } from "./gsap";
 import { SEDES, ZONAS, FAQ } from "@/lib/site";
 
 const faqJsonLd = {
@@ -16,6 +17,7 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <ScrollProgress />
       <Header />
 
       {/* HERO con fondo visual (malla aurora + grano) y parallax */}
@@ -29,6 +31,7 @@ export default function Home() {
         <Parallax speed={230} style={{ position: "absolute", inset: 0, zIndex: 0 }}>
           <span className="float-b" style={{ ...orb("#cbaad94d"), left: -100, bottom: -180, width: 380, height: 380 }} />
         </Parallax>
+        <div className="laser-sweep" />
         <div className="hero-veil" />
         <div style={{ maxWidth: 1120, margin: "0 auto", padding: "112px 24px 118px", position: "relative", zIndex: 1 }}>
           <Eyebrow><span style={{ color: "#cbaad9" }}>DEPILACIÓN LÁSER DIODO · CÚCUTA · IBAGUÉ · BARRANQUILLA</span></Eyebrow>
@@ -63,6 +66,11 @@ export default function Home() {
         </div>
       </section>
 
+      {/* STATS animados */}
+      <section style={{ padding: "34px 0 8px" }}>
+        <Stats />
+      </section>
+
       {/* ZONAS */}
       <section id="zonas" style={{ maxWidth: 1120, margin: "0 auto", padding: "50px 24px" }}>
         <Reveal>
@@ -81,21 +89,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* BANDA PARALLAX (frase de marca) */}
-      <section style={{ position: "relative", overflow: "hidden", background: "linear-gradient(118deg,#2a1433,#5a2570)", color: "#fff", margin: "40px 0" }}>
-        <Parallax speed={-90} style={{ position: "absolute", inset: 0, zIndex: 0 }}>
-          <span style={{ ...orb("#9a5bb055"), left: "10%", top: -120, width: 360, height: 360 }} />
-          <span style={{ ...orb("#cbaad93d"), right: "8%", bottom: -150, width: 300, height: 300 }} />
-        </Parallax>
-        <div style={{ maxWidth: 900, margin: "0 auto", padding: "90px 24px", position: "relative", zIndex: 1, textAlign: "center" }}>
-          <Reveal>
-            <p style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: "italic", fontSize: "clamp(26px,4vw,40px)", lineHeight: 1.3, color: "#f0e6f4", margin: 0 }}>
-              “Tecnología de diodo, manos expertas y un trato que se siente. Tu piel suave, sin vueltas.”
-            </p>
-            <div style={{ fontFamily: "'Oswald',sans-serif", letterSpacing: ".26em", fontSize: 12, color: "#cbaad9", marginTop: 22 }}>ADIÓS VELLOS</div>
-          </Reveal>
-        </div>
-      </section>
+      {/* ESCENA LÁSER — pinned + scrub (GSAP) */}
+      <LaserProceso />
 
       {/* SEDES */}
       <section style={{ maxWidth: 1120, margin: "0 auto", padding: "50px 24px" }}>
