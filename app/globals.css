@@ -161,12 +161,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid #9a5bb0; outline-offs
 .ls-foot { margin: 0; color: #cbaad9; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-family: 'Oswald',sans-serif; }
 @media (max-width: 640px) { .ls-frame { aspect-ratio: 9 / 16; width: auto; height: min(76vh, 620px); max-width: 100%; } }
 
-/* Fotos reales del tratamiento */
-.real-band { max-width: 1120px; margin: 0 auto; padding: 64px 24px 30px; }
-.real-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.real-ph { aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; border: 1px solid #e6dbec; box-shadow: 0 18px 44px rgba(46,22,56,.16); line-height: 0; height: 100%; }
-@media (max-width: 760px) { .real-grid { grid-template-columns: 1fr; } }
-
 /* reveal on scroll — visible por defecto; el estado oculto SOLO aplica con JS (.js-anim),
    así los crawlers sin JS ven todo el contenido (mejor GEO) */
 .reveal { transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }

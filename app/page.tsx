@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Header, Footer, WhatsAppFloat, Eyebrow, ctaHref, ctaLabel } from "./ui";
 import { Reveal, Parallax } from "./motion";
 import { ScrollProgress, LaserScroll, Stats, HeroTitle, Magnetic, LightThread, PielReveal } from "./gsap";
-import { SEDES, ZONAS, FAQ } from "@/lib/site";
+import { SEDES, ZONAS, FAQ, NEGOCIO } from "@/lib/site";
 
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -99,22 +99,21 @@ export default function Home() {
       {/* TRATAMIENTO REAL — video del cliente con scroll-3D (canvas + image sequence) */}
       <LaserScroll />
 
-      {/* FOTOS REALES — tecnología y manos del equipo */}
-      <section className="real-band">
+      {/* INSTAGRAM — nuestro día a día (tarjetas al IG, igual que en Nosotros) */}
+      <section style={{ maxWidth: 1120, margin: "0 auto", padding: "56px 24px 20px" }}>
         <Reveal>
-          <Eyebrow>EN SEDE</Eyebrow>
-          <h2 style={{ fontFamily: "'Oswald',sans-serif", fontWeight: 300, fontSize: "clamp(26px,5vw,40px)", letterSpacing: ".06em", margin: "8px 0 10px", color: "#2e1638" }}>Tecnología real, manos expertas</h2>
-          <p style={{ fontSize: 16, lineHeight: 1.7, color: "#5a4a66", maxWidth: 620, margin: "0 0 26px" }}>
-            Cada sesión la realiza una profesional con láser de diodo de cabezal frío. Nada de stock: así se ve un tratamiento en Adiós Vellos.
-          </p>
+          <Eyebrow>NUESTRO DÍA A DÍA</Eyebrow>
+          <h2 style={{ fontFamily: "'Oswald',sans-serif", fontWeight: 300, fontSize: "clamp(26px,5vw,40px)", letterSpacing: ".06em", margin: "8px 0 6px", color: "#2e1638" }}>Seguinos en Instagram</h2>
+          <a href={NEGOCIO.instagram} target="_blank" rel="noopener" style={{ color: "#703080", fontWeight: 500, fontSize: 15 }}>{NEGOCIO.instagramUser} →</a>
         </Reveal>
-        <div className="real-grid">
-          <Reveal>
-            <div className="real-ph"><Image src="/fotos/trat-1.jpg" alt="Sesión de depilación láser de diodo en Adiós Vellos" width={1080} height={1350} sizes="(max-width:760px) 100vw, 540px" style={{ width: "100%", height: "100%", objectFit: "cover" }} /></div>
-          </Reveal>
-          <Reveal delay={100}>
-            <div className="real-ph"><Image src="/fotos/trat-2.jpg" alt="Profesional aplicando láser de diodo en una sesión" width={1080} height={1350} sizes="(max-width:760px) 100vw, 540px" style={{ width: "100%", height: "100%", objectFit: "cover" }} /></div>
-          </Reveal>
+        <div className="grid-3" style={{ marginTop: 20 }}>
+          {[1, 2, 3, 4, 5, 6].map((n, i) => (
+            <Reveal key={n} delay={(i % 3) * 70}>
+              <a href={NEGOCIO.instagram} target="_blank" rel="noopener" className="reveal-card" style={{ display: "block", borderRadius: 14, overflow: "hidden", border: "1px solid #ece2f1", lineHeight: 0 }}>
+                <Image src={`/ig/ig-${n}.jpg`} alt={`Adiós Vellos en Instagram ${n}`} width={500} height={625} style={{ width: "100%", height: "auto" }} />
+              </a>
+            </Reveal>
+          ))}
         </div>
       </section>
 

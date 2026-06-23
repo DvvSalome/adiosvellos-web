@@ -93,7 +93,7 @@ export function LaserScroll() {
     setTimeout(batch, 120);
 
     const playhead = { f: 0 };
-    const dist = mobile ? 170 : 260; // ~1.8vh/frame
+    const dist = mobile ? 130 : 190; // ~1.3vh/frame (scrub más ágil)
     const tl = gsap.timeline({
       scrollTrigger: { trigger: host, start: "top top", end: `+=${dist}%`, pin: true, scrub: 0.6, anticipatePin: 1 },
     });
