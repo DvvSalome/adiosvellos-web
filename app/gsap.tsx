@@ -315,19 +315,19 @@ export function PielReveal() {
     if (!hairy || !laser) return;
     const setFront = (f: number) => { hairy.style.setProperty("--front", f + "%"); laser.style.top = f + 2 + "%"; };
     if (reduce()) {
-      setFront(55); laser.style.opacity = "0";
+      setFront(50); laser.style.opacity = "0";
       gsap.set(".pr2-glow", { opacity: 0.6 });
-      gsap.set(".pr2-tag-suave", { opacity: 1 });
-      gsap.set(".pr2-tag-vello", { opacity: 0.25 });
+      gsap.set(".pr2-tag-despues", { opacity: 1 });
       return;
     }
     const obj = { f: -8 };
-    const tl = gsap.timeline({ scrollTrigger: { trigger: ref.current, start: "top 72%", end: "bottom 35%", scrub: 0.6 } });
+    // pinned: la sección se queda y se ve TODA la depilación al scrollear
+    const tl = gsap.timeline({ scrollTrigger: { trigger: ref.current, start: "top 6%", end: "+=150%", pin: true, scrub: 0.6, anticipatePin: 1 } });
     tl.to(obj, { f: 112, ease: "none", duration: 10, onUpdate: () => setFront(obj.f) }, 0)
       .to(laser, { opacity: 0, duration: 1, ease: "power1.in" }, 9)
       .fromTo(".pr2-glow", { opacity: 0 }, { opacity: 1, duration: 6, ease: "power1.out" }, 4)
-      .fromTo(".pr2-tag-vello", { opacity: 1 }, { opacity: 0.25, duration: 2.5, ease: "none" }, 1.5)
-      .fromTo(".pr2-tag-suave", { opacity: 0 }, { opacity: 1, duration: 2.5, ease: "none" }, 6);
+      .fromTo(".pr2-tag-despues", { opacity: 0 }, { opacity: 1, duration: 2.5, ease: "none" }, 0.8)
+      .fromTo(".pr2-tag-antes", { opacity: 1 }, { opacity: 0.3, duration: 2, ease: "none" }, 8);
   }, { scope: ref });
 
   return (
@@ -354,8 +354,8 @@ export function PielReveal() {
           </svg>
         </div>
         <span ref={laserRef} className="pr2-laser" aria-hidden="true" />
-        <span className="pr2-tag pr2-tag-vello" aria-hidden="true">Con vello</span>
-        <span className="pr2-tag pr2-tag-suave" aria-hidden="true">Piel suave</span>
+        <span className="pr2-tag pr2-tag-bot pr2-tag-antes" aria-hidden="true">ANTES · con vello</span>
+        <span className="pr2-tag pr2-tag-top pr2-tag-despues" aria-hidden="true">DESPUÉS · piel suave</span>
       </div>
       <p className="pr-caption">El láser elimina el vello · sesión tras sesión</p>
     </section>

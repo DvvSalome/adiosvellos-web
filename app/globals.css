@@ -146,8 +146,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid #9a5bb0; outline-offs
 .pr2-hairy svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .pr2-laser { position: absolute; left: -2%; right: -2%; top: -6%; height: 0; border-top: 2px solid rgba(246,225,240,.95); border-radius: 3px; pointer-events: none;
   box-shadow: 0 0 18px 6px rgba(154,91,176,.6), 0 0 50px 16px rgba(203,170,217,.4); }
-.pr2-tag { position: absolute; bottom: 14px; font-family: 'Oswald',sans-serif; font-size: 11px; letter-spacing: .14em; color: #fffdfe; padding: 5px 12px; border-radius: 999px; background: rgba(42,20,51,.5); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-.pr2-tag-vello { left: 14px; } .pr2-tag-suave { right: 14px; opacity: 0; }
+.pr2-tag { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; font-family: 'Oswald',sans-serif; font-size: 12.5px; letter-spacing: .16em; color: #fffdfe; padding: 7px 18px; border-radius: 999px; background: rgba(42,20,51,.5); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+.pr2-tag-top { top: 16px; } .pr2-tag-bot { bottom: 16px; }
+.pr2-tag-despues { opacity: 0; }
 .pr-caption { margin: 20px 0 0; text-align: center; font-family: 'Cormorant Garamond',serif; font-style: italic; font-size: 18px; color: #8a7795; }
 
 /* haz de láser barriendo el hero */
