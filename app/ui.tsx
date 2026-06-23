@@ -13,9 +13,8 @@ export function Header() {
   return (
     <header style={{ position: "sticky", top: 0, zIndex: 40, background: "rgba(247,243,249,.85)", backdropFilter: "blur(10px)", borderBottom: "1px solid #ece2f1" }}>
       <div style={{ maxWidth: 1120, margin: "0 auto", padding: "14px 24px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <Image src="/assets/logo-purple.png" alt="Adiós Vellos" width={44} height={44} style={{ height: 40, width: "auto" }} />
-          <span style={{ fontFamily: "'Oswald',sans-serif", fontWeight: 300, fontSize: 18, letterSpacing: ".22em", color: "#2e1638" }}>ADIÓS VELLOS</span>
+        <Link href="/" aria-label="Adiós Vellos · inicio" style={{ display: "flex", alignItems: "center" }}>
+          <Image src="/assets/logo-purple.png" alt="Adiós Vellos · Depilación Láser" width={150} height={48} priority style={{ height: 44, width: "auto" }} />
         </Link>
         <nav style={{ display: "flex", gap: 22, alignItems: "center" }}>
           {SEDES.map((s) => (
