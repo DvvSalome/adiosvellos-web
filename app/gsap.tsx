@@ -282,20 +282,25 @@ export function LightThread() {
 }
 
 // ===== PielReveal: slider antes/después (piel con vello -> piel suave) =====
-// vellos deterministas (sin Math.random → sin mismatch SSR): cada uno con largo,
-// inclinación, curvatura, grosor y tono propios para que se vean reales y no "peinados".
-const FOLLICLES = Array.from({ length: 95 }, (_, i) => {
+// vellos deterministas (sin Math.random → sin mismatch SSR). Densos, finos, cortos
+// y afilados (anchos en la raíz, en punta arriba) sobre una grilla con jitter →
+// cobertura pareja y natural, como vello real y no comas dispersas.
+const PR_COLS = 30, PR_ROWS = 17;
+const FOLLICLES = Array.from({ length: PR_COLS * PR_ROWS }, (_, i) => {
+  const col = i % PR_COLS, row = Math.floor(i / PR_COLS);
   const a = ((i * 9301 + 49297) % 233280) / 233280;
-  const b = (((i + 11) * 4099 + 25117) % 233280) / 233280;
-  const c = (((i + 23) * 6173 + 1559) % 233280) / 233280;
+  const b = (((i + 7) * 4099 + 25117) % 233280) / 233280;
+  const c = (((i + 19) * 6173 + 1559) % 233280) / 233280;
+  const d = (((i + 31) * 7919 + 104729) % 233280) / 233280;
   return {
-    x: 1.5 + ((i * 71) % 97) + (a - 0.5) * 2.5,
-    y: 8 + b * 86,
-    len: 5 + a * 8,
-    ang: (c - 0.5) * 30,      // inclinación ±15°
-    curve: (b - 0.5) * 2.6,   // curvatura lateral del pelo
-    w: 0.5 + c * 0.9,         // grosor (px, trazo no escalado)
-    light: 24 + Math.round(a * 24), // tono: claro = vello fino, oscuro = grueso
+    x: ((col + 0.5) / PR_COLS) * 100 + (a - 0.5) * (100 / PR_COLS) * 1.5, // jitter > celda → rompe la grilla
+    y: 3 + ((row + 0.5) / PR_ROWS) * 94 + (b - 0.5) * (94 / PR_ROWS) * 1.5,
+    len: 2 + c * 4.4,
+    ang: -8 + (d - 0.5) * 64,       // varias direcciones (no peinado)
+    w: 0.07 + a * 0.11,             // semiancho de la raíz — muy finos
+    curve: (b - 0.5) * 1.5,
+    dark: 24 + Math.round(c * 22),
+    op: 0.5 + a * 0.4,
   };
 });
 
@@ -365,17 +370,15 @@ export function PielReveal() {
             <div className="pr-skin pr-skin--hairy">
               <svg className="pr-follicles" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                 {FOLLICLES.map((f, i) => {
-                  const rad = (f.ang * Math.PI) / 180;
-                  const tx = f.x + Math.sin(rad) * f.len;
-                  const ty = f.y - Math.cos(rad) * f.len;
-                  const cx = (f.x + tx) / 2 + f.curve;
-                  const cy = (f.y + ty) / 2;
-                  return (
-                    <g key={i}>
-                      <ellipse cx={f.x} cy={f.y} rx={0.5} ry={0.9} fill={`hsl(18 34% ${f.light - 12}%)`} opacity={0.5} />
-                      <path d={`M${f.x} ${f.y} Q${cx} ${cy} ${tx} ${ty}`} fill="none" stroke={`hsl(22 40% ${f.light}%)`} strokeWidth={f.w} strokeLinecap="round" vectorEffect="non-scaling-stroke" opacity={0.92} />
-                    </g>
-                  );
+                  const a = (f.ang * Math.PI) / 180;
+                  const dx = Math.sin(a), dy = -Math.cos(a);   // dirección del pelo
+                  const px = Math.cos(a), py = Math.sin(a);    // perpendicular (ancho de raíz)
+                  const rlx = f.x - px * f.w, rly = f.y - py * f.w;
+                  const rrx = f.x + px * f.w, rry = f.y + py * f.w;
+                  const mx = f.x + dx * f.len * 0.5 + px * f.curve, my = f.y + dy * f.len * 0.5 + py * f.curve;
+                  const tx = f.x + dx * f.len + px * f.curve * 1.6, ty = f.y + dy * f.len + py * f.curve * 1.6;
+                  // pelo afilado y curvo: dos lados que convergen en la punta
+                  return <path key={i} d={`M${rlx} ${rly} Q${mx - px * f.w * 0.4} ${my} ${tx} ${ty} Q${mx + px * f.w * 0.4} ${my} ${rrx} ${rry} Z`} fill={`hsl(24 36% ${f.dark}%)`} opacity={f.op} />;
                 })}
               </svg>
             </div>
