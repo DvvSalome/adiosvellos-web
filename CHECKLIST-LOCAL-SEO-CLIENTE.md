@@ -14,9 +14,8 @@
 |---|---|
 | **Nombre** | Adiós Vellos *(elegir UN solo nombre y usarlo igual en todos lados — ver corrección #1)* |
 | **Sede Cúcuta** | Calle 2N # 0A-40, Barrio Lleras, Cúcuta, Norte de Santander |
-| **WhatsApp Cúcuta** | +57 318 706 0686 |
 | **Sede Ibagué** | Cra. 4D # 35-51, Barrio Cádiz, Ibagué, Tolima |
-| **WhatsApp Ibagué** | +57 315 976 0659 |
+| **WhatsApp (ambas sedes)** | +57 322 327 9484 |
 | **Sede Barranquilla** | Próxima apertura *(cargar datos el día 1)* |
 | **Horario** | Lunes a sábado, 7:00 a.m. – 6:00 p.m. (domingos y festivos: cerrado) |
 | **Sitio web** | https://adiosvellos-web.vercel.app |

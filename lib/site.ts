@@ -10,7 +10,7 @@ export const NEGOCIO = {
     "Depilación láser de diodo en Cúcuta, Ibagué y Barranquilla. Resultados duraderos, seguros y para todo tipo de piel.",
   instagram: "https://www.instagram.com/adiosvellos_col/",
   instagramUser: "@adiosvellos_col",
-  whatsapp: "573187060686", // por defecto Cúcuta (sede principal)
+  whatsapp: "573223279484", // número único de contacto (Cúcuta e Ibagué)
   horario: "Lunes a sábado · 7:00 a.m. – 6:00 p.m.",
 };
 
@@ -26,8 +26,8 @@ export type Sede = {
 };
 
 export const SEDES: Sede[] = [
-  { slug: "cucuta", ciudad: "Cúcuta", departamento: "Norte de Santander", direccion: "Calle 2N # 0A-40, Barrio Lleras", telefono: "+57 318 706 0686", whatsapp: "573187060686", mapsUrl: "https://www.google.com/maps/place/Adi%C3%B3s+Vellos+Colombia/@7.8998193,-72.5044539,17z/data=!3m1!4b1!4m6!3m5!1s0x8e66454b7da8657d:0xca2e1c9f5eb5ac02!8m2!3d7.8998193!4d-72.501879", geo: { lat: 7.8998193, lng: -72.501879 } },
-  { slug: "ibague", ciudad: "Ibagué", departamento: "Tolima", direccion: "Cra. 4D # 35-51, Barrio Cádiz", telefono: "+57 315 976 0659", whatsapp: "573159760659", mapsUrl: "" },
+  { slug: "cucuta", ciudad: "Cúcuta", departamento: "Norte de Santander", direccion: "Calle 2N # 0A-40, Barrio Lleras", telefono: "+57 322 327 9484", whatsapp: "573223279484", mapsUrl: "https://www.google.com/maps/place/Adi%C3%B3s+Vellos+Colombia/@7.8998193,-72.5044539,17z/data=!3m1!4b1!4m6!3m5!1s0x8e66454b7da8657d:0xca2e1c9f5eb5ac02!8m2!3d7.8998193!4d-72.501879", geo: { lat: 7.8998193, lng: -72.501879 } },
+  { slug: "ibague", ciudad: "Ibagué", departamento: "Tolima", direccion: "Cra. 4D # 35-51, Barrio Cádiz", telefono: "+57 322 327 9484", whatsapp: "573223279484", mapsUrl: "" },
   { slug: "barranquilla", ciudad: "Barranquilla", departamento: "Atlántico", direccion: "", telefono: "", mapsUrl: "" },
 ];
 
@@ -58,5 +58,5 @@ export const FAQ = [
   { q: "¿Cuántas sesiones necesito?", a: "Depende de la zona y tu tipo de vello, pero en general entre 6 y 10 sesiones, espaciadas cada 4 a 6 semanas." },
   { q: "¿Es doloroso?", a: "El cabezal frío del diodo lo hace mucho más tolerable que otros métodos. La mayoría lo describe como un leve calor." },
   { q: "¿Cómo me preparo para la sesión?", a: "Llegá con la zona rasurada, sin cremas ni bronceado reciente. En la valoración te damos todas las indicaciones." },
-  { q: "¿Dónde están ubicados?", a: "Tenemos sede en Cúcuta (Calle 2N # 0A-40, Barrio Lleras · WhatsApp 318 706 0686) e Ibagué (Cra. 4D # 35-51, Barrio Cádiz · WhatsApp 315 976 0659), y estamos abriendo en Barranquilla. Atendemos de lunes a sábado de 7:00 a.m. a 6:00 p.m." },
+  { q: "¿Dónde están ubicados?", a: "Tenemos sede en Cúcuta (Calle 2N # 0A-40, Barrio Lleras) e Ibagué (Cra. 4D # 35-51, Barrio Cádiz), y estamos abriendo en Barranquilla. Escribinos por WhatsApp al 322 327 9484. Atendemos de lunes a sábado de 7:00 a.m. a 6:00 p.m." },
 ];
