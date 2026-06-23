@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Header, Footer, WhatsAppFloat, Eyebrow, ctaHref, ctaLabel } from "./ui";
-import { Reveal, Parallax } from "./motion";
+import { Reveal, Parallax, Hero3DLayers } from "./motion";
 import { ScrollProgress, LaserScroll, Stats, HeroTitle, Magnetic, LightThread, PielReveal } from "./gsap";
 import { SEDES, ZONAS, FAQ, NEGOCIO } from "@/lib/site";
 
@@ -31,6 +31,7 @@ export default function Home() {
         <Parallax speed={230} style={{ position: "absolute", inset: 0, zIndex: 0 }}>
           <span className="float-b" style={{ ...orb("#cbaad94d"), left: -100, bottom: -180, width: 380, height: 380 }} />
         </Parallax>
+        <Hero3DLayers />
         <div className="laser-sweep" />
         <div className="hero-veil" />
         <div style={{ maxWidth: 1120, margin: "0 auto", padding: "112px 24px 118px", position: "relative", zIndex: 1 }}>

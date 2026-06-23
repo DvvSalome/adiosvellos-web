@@ -154,6 +154,14 @@ a:focus-visible, button:focus-visible { outline: 3px solid #9a5bb0; outline-offs
 .pr2-tag-despues { opacity: 0; }
 .pr-caption { margin: 20px 0 0; text-align: center; font-family: 'Cormorant Garamond',serif; font-style: italic; font-size: 18px; color: #6e5a7a; }
 
+/* Parallax 3D del hero: capas a distinta profundidad que siguen el cursor */
+.p3d { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; --mx: 0; --my: 0; }
+.p3d-l { position: absolute; border-radius: 50%; filter: blur(2px); transition: transform .4s cubic-bezier(.2,.8,.2,1); will-change: transform; }
+.p3d-1 { width: 340px; height: 340px; right: 7%; top: 14%; background: radial-gradient(circle, rgba(230,201,240,.45), transparent 70%); transform: translate3d(calc(var(--mx) * 36px), calc(var(--my) * 36px), 0); }
+.p3d-2 { width: 240px; height: 240px; left: 5%; bottom: 10%; background: radial-gradient(circle, rgba(203,170,217,.38), transparent 70%); transform: translate3d(calc(var(--mx) * -58px), calc(var(--my) * -48px), 0); }
+.p3d-3 { width: 110px; height: 110px; left: 24%; top: 26%; background: radial-gradient(circle, rgba(255,255,255,.3), transparent 70%); transform: translate3d(calc(var(--mx) * 78px), calc(var(--my) * 66px), 0); }
+.p3d-4 { width: 70px; height: 70px; right: 28%; bottom: 28%; background: radial-gradient(circle, rgba(154,91,176,.4), transparent 70%); transform: translate3d(calc(var(--mx) * -100px), calc(var(--my) * -86px), 0); }
+
 /* haz de láser barriendo el hero */
 .laser-sweep { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
 .laser-sweep::before {
