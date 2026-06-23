@@ -39,7 +39,7 @@ export function LaserScroll() {
     const ctx = cv.getContext("2d", { alpha: false });
     if (!ctx) return;
     const mobile = window.matchMedia("(max-width: 640px)").matches;
-    const COUNT = mobile ? 80 : 120;
+    const COUNT = mobile ? 96 : 144;
     const dir = mobile ? "mobile" : "desktop";
     const url = (i: number) => `/laser/${dir}/f_${String(i + 1).padStart(3, "0")}.webp`;
     const frames: HTMLImageElement[] = [];
@@ -93,7 +93,7 @@ export function LaserScroll() {
     setTimeout(batch, 120);
 
     const playhead = { f: 0 };
-    const dist = mobile ? 190 : 240; // ~2vh/frame
+    const dist = mobile ? 170 : 260; // ~1.8vh/frame
     const tl = gsap.timeline({
       scrollTrigger: { trigger: host, start: "top top", end: `+=${dist}%`, pin: true, scrub: 0.6, anticipatePin: 1 },
     });
@@ -111,7 +111,7 @@ export function LaserScroll() {
   return (
     <section ref={sec} className="ls-sec" aria-label="El tratamiento de depilación láser en Adiós Vellos">
       <div className="ls-stage">
-        <Eyebrow><span style={{ color: "#cbaad9" }}>EL TRATAMIENTO · DE VERDAD</span></Eyebrow>
+        <Eyebrow><span style={{ color: "#cbaad9" }}>NUESTRA TECNOLOGÍA</span></Eyebrow>
         <div className="ls-frame">
           <canvas ref={cvRef} className="ls-canvas" />
           <span className="ls-scrim" aria-hidden="true" />
@@ -120,7 +120,7 @@ export function LaserScroll() {
           </div>
           <div className="ls-track"><span className="ls-bar" /></div>
         </div>
-        <p className="ls-foot">Depilación láser de diodo · grabado en sede</p>
+        <p className="ls-foot">Láser de diodo de cabezal frío</p>
       </div>
     </section>
   );
