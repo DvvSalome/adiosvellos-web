@@ -10,22 +10,24 @@ export const NEGOCIO = {
     "Depilación láser de diodo en Cúcuta, Ibagué y Barranquilla. Resultados duraderos, seguros y para todo tipo de piel.",
   instagram: "https://www.instagram.com/adiosvellos_col/",
   instagramUser: "@adiosvellos_col",
-  whatsapp: "", // ej. "573001112233" (sin +, sin espacios) — completar
+  whatsapp: "573187060686", // por defecto Cúcuta (sede principal)
+  horario: "Lunes a sábado · 7:00 a.m. – 6:00 p.m.",
 };
 
 export type Sede = {
   slug: string;
   ciudad: string;
   departamento: string;
-  direccion: string; // PLACEHOLDER
-  telefono: string; // PLACEHOLDER
-  mapsUrl: string; // PLACEHOLDER (link Google Maps)
+  direccion: string;
+  telefono: string; // formato visible
+  whatsapp?: string; // dígitos para wa.me (57 + móvil)
+  mapsUrl: string; // link Google Maps (vacío => se arma una búsqueda con la dirección)
   geo?: { lat: number; lng: number };
 };
 
 export const SEDES: Sede[] = [
-  { slug: "cucuta", ciudad: "Cúcuta", departamento: "Norte de Santander", direccion: "", telefono: "", mapsUrl: "" },
-  { slug: "ibague", ciudad: "Ibagué", departamento: "Tolima", direccion: "", telefono: "", mapsUrl: "" },
+  { slug: "cucuta", ciudad: "Cúcuta", departamento: "Norte de Santander", direccion: "Calle 2N # 0A-40, Barrio Lleras", telefono: "+57 318 706 0686", whatsapp: "573187060686", mapsUrl: "" },
+  { slug: "ibague", ciudad: "Ibagué", departamento: "Tolima", direccion: "Cra. 4D # 35-51, Barrio Cádiz", telefono: "+57 315 976 0659", whatsapp: "573159760659", mapsUrl: "" },
   { slug: "barranquilla", ciudad: "Barranquilla", departamento: "Atlántico", direccion: "", telefono: "", mapsUrl: "" },
 ];
 
@@ -56,5 +58,5 @@ export const FAQ = [
   { q: "¿Cuántas sesiones necesito?", a: "Depende de la zona y tu tipo de vello, pero en general entre 6 y 10 sesiones, espaciadas cada 4 a 6 semanas." },
   { q: "¿Es doloroso?", a: "El cabezal frío del diodo lo hace mucho más tolerable que otros métodos. La mayoría lo describe como un leve calor." },
   { q: "¿Cómo me preparo para la sesión?", a: "Llegá con la zona rasurada, sin cremas ni bronceado reciente. En la valoración te damos todas las indicaciones." },
-  { q: "¿Dónde están ubicados?", a: "Tenemos sedes en Cúcuta, Ibagué y Barranquilla. Escribinos por WhatsApp o Instagram para agendar en la más cercana." },
+  { q: "¿Dónde están ubicados?", a: "Tenemos sede en Cúcuta (Calle 2N # 0A-40, Barrio Lleras · WhatsApp 318 706 0686) e Ibagué (Cra. 4D # 35-51, Barrio Cádiz · WhatsApp 315 976 0659), y estamos abriendo en Barranquilla. Atendemos de lunes a sábado de 7:00 a.m. a 6:00 p.m." },
 ];

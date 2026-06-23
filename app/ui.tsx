@@ -6,8 +6,10 @@ import { SedeNav } from "./SedeNav";
 const BAND = "linear-gradient(118deg,#2a1433 0%,#5a2570 55%,#763088 100%)";
 
 // Sin WhatsApp todavía → caemos al Instagram (su canal real). Cuando carguen el número, va a wa.me.
-export const ctaHref = (msg = "Hola, quiero agendar mi depilación láser") =>
-  NEGOCIO.whatsapp ? `https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent(msg)}` : NEGOCIO.instagram;
+export const ctaHref = (msg = "Hola, quiero agendar mi depilación láser", phone?: string) => {
+  const wa = phone || NEGOCIO.whatsapp;
+  return wa ? `https://wa.me/${wa}?text=${encodeURIComponent(msg)}` : NEGOCIO.instagram;
+};
 export const ctaLabel = NEGOCIO.whatsapp ? "Agendar por WhatsApp" : "Agendar por Instagram";
 
 export function Header() {

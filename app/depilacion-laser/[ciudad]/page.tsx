@@ -38,9 +38,18 @@ export default async function SedePage({ params }: { params: Promise<{ ciudad: s
     address: { "@type": "PostalAddress", addressLocality: s.ciudad, addressRegion: s.departamento, addressCountry: "CO", streetAddress: s.direccion || undefined },
     ...(s.telefono ? { telephone: s.telefono } : {}),
     ...(s.geo ? { geo: { "@type": "GeoCoordinates", latitude: s.geo.lat, longitude: s.geo.lng } } : {}),
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "07:00",
+      closes: "18:00",
+    },
+    priceRange: "$$",
     areaServed: { "@type": "City", name: s.ciudad },
     makesOffer: { "@type": "Offer", itemOffered: { "@type": "Service", name: "Depilación láser de diodo" } },
   };
+
+  const mapHref = s.mapsUrl || (s.direccion ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Adiós Vellos ${s.direccion} ${s.ciudad}`)}` : "");
 
   const breadcrumb = {
     "@context": "https://schema.org",
@@ -67,7 +76,7 @@ export default async function SedePage({ params }: { params: Promise<{ ciudad: s
             Depilación láser de diodo en {s.ciudad}: tecnología de punta, atención personalizada y resultados que duran. Dile adiós a los vellos.
           </p>
           <div style={{ marginTop: 30 }}>
-            <a href={ctaHref(`Hola, quiero agendar mi depilación láser en ${s.ciudad}`)} target="_blank" rel="noopener" className="btn btn-primary" style={{ background: "#fff", color: "#703080" }}>{ctaLabel}</a>
+            <a href={ctaHref(`Hola, quiero agendar mi depilación láser en ${s.ciudad}`, s.whatsapp)} target="_blank" rel="noopener" className="btn btn-primary" style={{ background: "#fff", color: "#703080" }}>{s.whatsapp ? "Agendar por WhatsApp" : ctaLabel}</a>
           </div>
         </div>
       </section>
@@ -82,11 +91,15 @@ export default async function SedePage({ params }: { params: Promise<{ ciudad: s
           ajustar los parámetros a tu fototipo y zona. Atendemos a {s.ciudad} y alrededores en {s.departamento}.
         </p>
 
-        <div style={{ marginTop: 18, padding: "16px 20px", background: "#f5eff8", border: "1px solid #e6dbec", borderRadius: 10, fontSize: 14, color: "#6a5c74" }}>
+        <div style={{ marginTop: 18, padding: "16px 20px", background: "#f5eff8", border: "1px solid #e6dbec", borderRadius: 10, fontSize: 14, color: "#6a5c74", lineHeight: 1.7 }}>
           {s.direccion ? (
-            <>📍 <b>{s.direccion}</b>{s.telefono ? ` · ☎ ${s.telefono}` : ""} — {s.ciudad}, {s.departamento}.</>
+            <>
+              📍 <b>{s.direccion}</b> — {s.ciudad}, {s.departamento}.<br />
+              {s.telefono ? <>☎ WhatsApp <b>{s.telefono}</b> · </> : null}🕗 {NEGOCIO.horario}.
+              {mapHref ? <> · <a href={mapHref} target="_blank" rel="noopener" style={{ color: "#703080", fontWeight: 500 }}>Cómo llegar →</a></> : null}
+            </>
           ) : (
-            <>📍 Atendemos en <b>{s.ciudad}, {s.departamento}</b>. Escribinos por Instagram para agendar tu cita.</>
+            <>📍 Próximamente en <b>{s.ciudad}, {s.departamento}</b>. Escribinos por Instagram para agendar tu cita. 🕗 {NEGOCIO.horario}.</>
           )}
         </div>
 
