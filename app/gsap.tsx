@@ -21,24 +21,45 @@ export function ScrollProgress() {
   return <div ref={ref} style={{ position: "fixed", top: 0, left: 0, height: 3, width: "100%", transform: "scaleX(0)", background: "linear-gradient(90deg,#9a5bb0,#cbaad9,#763088)", zIndex: 60 }} />;
 }
 
-// posiciones fijas de los "vellos" (deterministas → sin mismatch SSR)
-const HAIRS = [10, 22, 31, 44, 53, 62, 71, 80, 88, 17, 37, 66, 76, 49];
+// vellos repartidos por toda la piel (deterministas → sin mismatch SSR)
+const HAIRS = [
+  { x: 12, y: 19, len: 26, ang: -8 }, { x: 25, y: 29, len: 34, ang: 6 }, { x: 38, y: 17, len: 22, ang: -3 },
+  { x: 51, y: 33, len: 38, ang: 4 }, { x: 63, y: 23, len: 28, ang: -6 }, { x: 76, y: 29, len: 32, ang: 7 },
+  { x: 87, y: 20, len: 24, ang: -2 }, { x: 18, y: 47, len: 30, ang: 5 }, { x: 32, y: 55, len: 36, ang: -7 },
+  { x: 46, y: 49, len: 26, ang: 3 }, { x: 59, y: 59, len: 34, ang: -4 }, { x: 71, y: 51, len: 28, ang: 6 },
+  { x: 83, y: 57, len: 32, ang: -5 }, { x: 28, y: 71, len: 30, ang: 4 }, { x: 55, y: 73, len: 26, ang: -6 },
+  { x: 75, y: 69, len: 30, ang: 5 },
+];
 
-// Escena de láser: pinned + scrubbed. El haz baja, los vellos desaparecen, los pasos cambian.
+// Escena de láser: pinned + scrubbed. El haz baja y DISPARA cada vello (destello + onda), deja piel suave.
 export function LaserProceso() {
   const ref = useRef<HTMLDivElement>(null);
   useGSAP(() => {
     if (reduce()) return;
+    const D = 10;
     const tl = gsap.timeline({
-      scrollTrigger: { trigger: ref.current, start: "top top", end: "+=260%", pin: true, scrub: 1, anticipatePin: 1 },
+      scrollTrigger: { trigger: ref.current, start: "top top", end: "+=320%", pin: true, scrub: 1, anticipatePin: 1 },
     });
-    tl.to(".lp-beam", { top: "86%", opacity: 1, duration: 3, ease: "none" }, 0)
-      .to(".lp-hair", { opacity: 0, scaleY: 0, stagger: 0.22, duration: 0.5, ease: "power1.out" }, 0.45)
-      .to(".lp-glow", { opacity: 1, scale: 1.15, duration: 1.5, ease: "power1.out" }, 1.8)
-      .to(".lp-step-1", { opacity: 0, y: -14, duration: 0.6 }, 0.9)
-      .fromTo(".lp-step-2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6 }, 1.0)
-      .to(".lp-step-2", { opacity: 0, y: -14, duration: 0.6 }, 2.0)
-      .fromTo(".lp-step-3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6 }, 2.1);
+    // el haz recorre la piel de arriba a abajo
+    tl.fromTo(".lp-beam", { top: "1%", opacity: 1 }, { top: "95%", ease: "none", duration: D }, 0);
+    // brillo de piel suave que crece + barrido de luz
+    tl.to(".lp-glow", { opacity: 1, duration: D * 0.55, ease: "power1.out" }, D * 0.45)
+      .fromTo(".lp-sheen2", { xPercent: -60, opacity: 0 }, { xPercent: 60, opacity: 1, duration: D * 0.4, ease: "power1.inOut" }, D * 0.55)
+      .to(".lp-sheen2", { opacity: 0, duration: D * 0.15, ease: "power1.in" }, D * 0.9);
+    // pasos
+    tl.to(".lp-step-1", { opacity: 0, y: -14, duration: 0.8 }, D * 0.26)
+      .fromTo(".lp-step-2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8 }, D * 0.30)
+      .to(".lp-step-2", { opacity: 0, y: -14, duration: 0.8 }, D * 0.64)
+      .fromTo(".lp-step-3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8 }, D * 0.70);
+    // ZAP por vello, sincronizado a la posición vertical del haz
+    HAIRS.forEach((h, i) => {
+      const at = ((h.y - 1) / (95 - 1)) * D;
+      const s = `.lp-spot-${i}`;
+      tl.to(`${s} .lp-spark`, { opacity: 1, scale: 1.5, duration: 0.05, ease: "none" }, at)
+        .to(`${s} .lp-spark`, { opacity: 0, scale: 0.6, duration: 0.22, ease: "power1.out" }, at + 0.05)
+        .fromTo(`${s} .lp-ring`, { scale: 0, opacity: 0.85 }, { scale: 2.6, opacity: 0, duration: 0.45, ease: "power2.out" }, at)
+        .to(`${s} .lp-hair`, { scaleY: 0, opacity: 0, duration: 0.32, ease: "power1.in" }, at + 0.03);
+    });
   }, { scope: ref });
 
   return (
@@ -51,8 +72,13 @@ export function LaserProceso() {
         </div>
         <div className="lp-panel">
           <div className="lp-glow" />
-          {HAIRS.map((left, i) => (
-            <span key={i} className="lp-hair" style={{ left: `${left}%`, height: 28 + (i % 4) * 10, transform: `rotate(${(i % 5) - 2}deg)` }} />
+          <span className="lp-sheen2" />
+          {HAIRS.map((h, i) => (
+            <span key={i} className={`lp-spot lp-spot-${i}`} style={{ left: `${h.x}%`, top: `${h.y}%` }}>
+              <span className="lp-hair" style={{ height: h.len, transform: `rotate(${h.ang}deg)` }} />
+              <span className="lp-ring" />
+              <span className="lp-spark" />
+            </span>
           ))}
           <div className="lp-beam" />
         </div>

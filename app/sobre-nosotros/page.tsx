@@ -21,6 +21,8 @@ const VALORES = [
 const IG = [1, 2, 3, 4, 5, 6];
 
 export default function SobreNosotros() {
+  const equipoReal = EQUIPO.filter((m) => !m.nombre.startsWith("["));
+  const fundacionReal = !FUNDACION.startsWith("[");
   return (
     <>
       <Header />
@@ -46,7 +48,7 @@ export default function SobreNosotros() {
             Por qué existimos
           </h2>
           <p style={{ fontSize: 16, lineHeight: 1.8, color: "#5a4a66", margin: "0 0 16px" }}>
-            Adiós Vellos nació en {FUNDACION} con una idea clara: la depilación láser no tiene por qué ser cara, incómoda ni intimidante. Empezamos en una sede y hoy acompañamos a mujeres en tres ciudades de Colombia. {/* [REEMPLAZAR: la historia real — cómo y por qué arrancaron, qué las diferencia] */}
+            Adiós Vellos nació{fundacionReal ? ` en ${FUNDACION}` : ""} con una idea clara: la depilación láser no tiene por qué ser cara, incómoda ni intimidante. Empezamos en una sede y hoy acompañamos a mujeres en Cúcuta, Ibagué y Barranquilla.
           </p>
           <p style={{ fontSize: 16, lineHeight: 1.8, color: "#5a4a66", margin: 0 }}>
             Creemos en explicar todo de frente, en cuidar cada piel como si fuera la nuestra, y en resultados reales que se ven sesión tras sesión. Eso es lo que nos trae clientas nuevas cada semana por recomendación de las que ya pasaron.
@@ -78,18 +80,28 @@ export default function SobreNosotros() {
           </h2>
           <p style={{ fontSize: 15, color: "#8a7795", margin: "0 0 22px" }}>Profesionales formadas en depilación láser, que te explican cada paso y cuidan tu piel.</p>
         </Reveal>
-        <div className="grid-3">
-          {EQUIPO.map((m, i) => (
-            <Reveal key={i} delay={(i % 3) * 80}>
-              <div className="reveal-card" style={{ background: "linear-gradient(160deg,#fffdfe,#f5eff8)", borderRadius: 14, padding: "26px 24px", border: "1px solid #e6dbec", textAlign: "center", height: "100%" }}>
-                <div style={{ width: 72, height: 72, borderRadius: "50%", margin: "0 auto 14px", background: "linear-gradient(135deg,#9a5bb0,#763088)", display: "grid", placeItems: "center", color: "#fff", fontFamily: "'Cormorant Garamond',serif", fontStyle: "italic", fontSize: 30 }}>AV</div>
-                <div style={{ fontFamily: "'Oswald',sans-serif", fontWeight: 500, fontSize: 17, color: "#2e1638", letterSpacing: ".04em" }}>{m.nombre}</div>
-                <div style={{ color: "#703080", fontSize: 13, fontFamily: "'Oswald',sans-serif", letterSpacing: ".08em", margin: "4px 0" }}>{m.rol}</div>
-                <div style={{ color: "#8a7795", fontSize: 13 }}>{m.cred}</div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        {equipoReal.length > 0 ? (
+          <div className="grid-3">
+            {equipoReal.map((m, i) => (
+              <Reveal key={i} delay={(i % 3) * 80}>
+                <div className="reveal-card" style={{ background: "linear-gradient(160deg,#fffdfe,#f5eff8)", borderRadius: 14, padding: "26px 24px", border: "1px solid #e6dbec", textAlign: "center", height: "100%" }}>
+                  <div style={{ width: 72, height: 72, borderRadius: "50%", margin: "0 auto 14px", background: "linear-gradient(135deg,#9a5bb0,#763088)", display: "grid", placeItems: "center", color: "#fff", fontFamily: "'Cormorant Garamond',serif", fontStyle: "italic", fontSize: 30 }}>AV</div>
+                  <div style={{ fontFamily: "'Oswald',sans-serif", fontWeight: 500, fontSize: 17, color: "#2e1638", letterSpacing: ".04em" }}>{m.nombre}</div>
+                  <div style={{ color: "#703080", fontSize: 13, fontFamily: "'Oswald',sans-serif", letterSpacing: ".08em", margin: "4px 0" }}>{m.rol}</div>
+                  <div style={{ color: "#8a7795", fontSize: 13 }}>{m.cred}</div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        ) : (
+          <Reveal>
+            <div style={{ background: "linear-gradient(160deg,#fffdfe,#f5eff8)", border: "1px solid #e6dbec", borderRadius: 16, padding: "30px 28px", textAlign: "center", maxWidth: 720, margin: "0 auto" }}>
+              <p style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: "italic", fontSize: 21, color: "#5a4a66", margin: 0, lineHeight: 1.6 }}>
+                Un equipo de profesionales formadas en depilación láser de diodo, que te explican cada paso, cuidan tu piel y te acompañan sesión tras sesión.
+              </p>
+            </div>
+          </Reveal>
+        )}
       </section>
 
       {/* INSTAGRAM */}

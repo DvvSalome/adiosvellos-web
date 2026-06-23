@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { NEGOCIO, SEDES } from "@/lib/site";
+import { SedeNav } from "./SedeNav";
 
 const BAND = "linear-gradient(118deg,#2a1433 0%,#5a2570 55%,#763088 100%)";
 
@@ -17,10 +18,8 @@ export function Header() {
           <Image src="/assets/logo-purple.png" alt="Adiós Vellos · Depilación Láser" width={150} height={48} priority style={{ height: 44, width: "auto" }} />
         </Link>
         <nav style={{ display: "flex", gap: 22, alignItems: "center" }}>
-          {SEDES.map((s) => (
-            <Link key={s.slug} href={`/depilacion-laser/${s.slug}`} style={{ fontSize: 14, color: "#5a4a66", fontFamily: "'Oswald',sans-serif", letterSpacing: ".04em" }} className="nav-hide">{s.ciudad}</Link>
-          ))}
-          <Link href="/sobre-nosotros" style={{ fontSize: 14, color: "#5a4a66", fontFamily: "'Oswald',sans-serif", letterSpacing: ".04em" }} className="nav-hide">Nosotros</Link>
+          <SedeNav />
+          <Link href="/sobre-nosotros" style={{ fontSize: 14, color: "#5a4a66", fontFamily: "'Oswald',sans-serif", letterSpacing: ".04em", paddingBottom: 2, borderBottom: "2px solid transparent" }} className="nav-hide">Nosotros</Link>
           <a href={ctaHref()} target="_blank" rel="noopener" className="btn btn-primary" style={{ padding: "9px 18px" }}>Agendar</a>
         </nav>
       </div>

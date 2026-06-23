@@ -155,10 +155,16 @@ a:focus-visible, button:focus-visible { outline: 3px solid #9a5bb0; outline-offs
 .lp-step { position: absolute; inset: 0; display: flex; gap: 10px; align-items: center; justify-content: center; font-family: 'Oswald',sans-serif; font-weight: 500; font-size: 16px; letter-spacing: .14em; color: #2e1638; }
 .lp-step span { font-family: 'Cormorant Garamond',serif; font-style: italic; color: #9a5bb0; font-size: 24px; }
 .lp-step-2, .lp-step-3 { opacity: 0; }
-.lp-panel { position: relative; height: 300px; border-radius: 20px; overflow: hidden; box-shadow: 0 30px 70px rgba(46,22,56,.22); background: linear-gradient(160deg,#f3d9c9,#e9c3b3 60%,#dcae9c); }
-.lp-hair { position: absolute; bottom: 12%; width: 2.5px; background: #4a2e22; border-radius: 2px; transform-origin: bottom center; opacity: .9; }
-.lp-beam { position: absolute; top: 6%; left: 0; right: 0; height: 3px; opacity: 0; background: linear-gradient(90deg, transparent, #ff7bd5, #fff, #ff7bd5, transparent); box-shadow: 0 0 18px 4px rgba(255,123,213,.7); }
-.lp-glow { position: absolute; inset: 0; opacity: 0; background: radial-gradient(60% 60% at 50% 55%, rgba(255,255,255,.7), transparent 70%); }
+.lp-panel { position: relative; height: clamp(300px,46vw,420px); border-radius: 20px; overflow: hidden; box-shadow: 0 30px 70px rgba(46,22,56,.22); background: linear-gradient(160deg,#f3d9c9,#e9c3b3 60%,#dcae9c); }
+/* cada vello es un punto-ancla con su línea, su destello y su onda */
+.lp-spot { position: absolute; width: 0; height: 0; }
+.lp-hair { position: absolute; bottom: 0; left: -1px; width: 2.5px; background: linear-gradient(#5a3a2c,#3a241b); border-radius: 2px; transform-origin: bottom center; opacity: .92; }
+.lp-ring { position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #ff86d8; opacity: 0; }
+.lp-spark { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle,#fff 30%,#ff7bd5 70%); box-shadow: 0 0 14px 5px rgba(255,123,213,.9); opacity: 0; }
+/* haz de diodo: línea brillante con núcleo y resplandor */
+.lp-beam { position: absolute; top: 1%; left: -2%; right: -2%; height: 4px; opacity: 0; border-radius: 4px; background: linear-gradient(90deg, transparent, #ff7bd5 20%, #fff 50%, #ff7bd5 80%, transparent); box-shadow: 0 0 24px 6px rgba(255,123,213,.75), 0 0 60px 18px rgba(255,123,213,.35); }
+.lp-glow { position: absolute; inset: 0; opacity: 0; background: radial-gradient(70% 70% at 50% 55%, rgba(255,253,254,.75), transparent 72%); }
+.lp-sheen2 { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.55) 50%, transparent 58%); }
 .lp-caption { margin-top: 22px; font-family: 'Cormorant Garamond',serif; font-style: italic; font-size: 18px; color: #8a7795; }
 
 /* reveal on scroll — visible por defecto; el estado oculto SOLO aplica con JS (.js-anim),
