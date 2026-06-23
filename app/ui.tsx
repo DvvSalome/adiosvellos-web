@@ -20,6 +20,7 @@ export function Header() {
           {SEDES.map((s) => (
             <Link key={s.slug} href={`/depilacion-laser/${s.slug}`} style={{ fontSize: 14, color: "#5a4a66", fontFamily: "'Oswald',sans-serif", letterSpacing: ".04em" }} className="nav-hide">{s.ciudad}</Link>
           ))}
+          <Link href="/sobre-nosotros" style={{ fontSize: 14, color: "#5a4a66", fontFamily: "'Oswald',sans-serif", letterSpacing: ".04em" }} className="nav-hide">Nosotros</Link>
           <a href={ctaHref()} target="_blank" rel="noopener" className="btn btn-primary" style={{ padding: "9px 18px" }}>Agendar</a>
         </nav>
       </div>

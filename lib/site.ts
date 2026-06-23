@@ -40,6 +40,17 @@ export const ZONAS = [
   { nombre: "Brazos", desc: "Piel suave y libre de vello de forma permanente." },
 ];
 
+// Equipo — PLACEHOLDERS. Completar con nombres, roles y credenciales reales
+// (clave para E-E-A-T y confianza en un negocio de salud/estética).
+export const EQUIPO = [
+  { nombre: "[Nombre de la fundadora]", rol: "Fundadora y directora", cred: "[años de experiencia · formación]" },
+  { nombre: "[Nombre]", rol: "Técnica certificada en láser", cred: "[certificación del equipo de diodo]" },
+  { nombre: "[Nombre]", rol: "Cosmetóloga", cred: "[credencial / registro]" },
+];
+
+// Año de fundación (placeholder)
+export const FUNDACION = "[año]";
+
 export const FAQ = [
   { q: "¿La depilación láser de diodo sirve para todo tipo de piel?", a: "Sí. El láser de diodo es seguro y eficaz en una amplia gama de fototipos. En tu primera valoración definimos los parámetros ideales para tu piel." },
   { q: "¿Cuántas sesiones necesito?", a: "Depende de la zona y tu tipo de vello, pero en general entre 6 y 10 sesiones, espaciadas cada 4 a 6 semanas." },
